@@ -50,5 +50,5 @@ Cuantas más herramientas le das, más puede hacer. Y más cosas puede romper.
 
 Si quieres ver un agente trabajando en tu ordenador, sigue cualquiera de estas dos series. Las dos te llevan desde la instalación hasta un primer cambio revisado:
 
-- [Primeros pasos con OpenCode](/tutoriales/#opencode), de código abierto y con el modelo que elijas.
-- [Primeros pasos con Codex](/tutoriales/#codex), el agente de OpenAI, con tu cuenta de ChatGPT.
+- [Primeros pasos con OpenCode](/tutoriales/opencode/), de código abierto y con el modelo que elijas.
+- [Primeros pasos con Codex](/tutoriales/codex/), el agente de OpenAI, con tu cuenta de ChatGPT.

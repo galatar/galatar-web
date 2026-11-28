@@ -5,7 +5,12 @@ export type Tutorial = CollectionEntry<'tutoriales'>;
 
 /** El id es "<serie>/<slug>", así que la URL sale directamente de él. */
 export const urlTutorial = (tutorial: Tutorial) => `/tutoriales/${tutorial.id}/`;
-export const urlSerie = (serie: string) => `/tutoriales/#${serie}`;
+export const urlSerie = (serie: string) => `/tutoriales/${serie}/`;
+
+export const minutosDe = (tutoriales: Tutorial[]) => tutoriales.reduce((suma, t) => suma + t.data.minutos, 0);
+export const duracion = (min: number) =>
+  min < 60 ? `${min} min` : `${Math.floor(min / 60)} h${min % 60 ? ` ${min % 60} min` : ''}`;
+export const cuantos = (n: number) => (n === 1 ? '1 tutorial' : `${n} tutoriales`);
 
 /** Cada serie con sus tutoriales en orden. Una serie sin tutoriales rompe el build. */
 export async function seriesConTutoriales(): Promise<{ serie: Serie; tutoriales: Tutorial[] }[]> {

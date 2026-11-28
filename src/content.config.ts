@@ -62,6 +62,9 @@ const series = defineCollection({
       logoAlt: z.string().optional(),
       // true si el logo trae su propio fondo oscuro: se muestra tal cual, sin la placa blanca.
       logoOscuro: z.boolean().optional(),
+      // Ilustración 16:9 de la tarjeta y la página de la serie. Sin ella sale una portada provisional.
+      portada: image().optional(),
+      portadaAlt: z.string().optional(),
     }),
 });
 

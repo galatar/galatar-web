@@ -1,0 +1,67 @@
+---
+import { Image } from 'astro:assets';
+import Estrella from './Estrella.astro';
+import LogoSerie from './LogoSerie.astro';
+import type { Serie } from '../lib/tutoriales';
+
+// Ilustración de una serie, con su logo encima. Mientras no haya `portada` en la ficha,
+// se dibuja un cielo provisional con un color distinto por serie.
+interface Props {
+  serie: Serie;
+  sizes: string;
+  carga?: 'eager' | 'lazy';
+}
+const { serie, sizes, carga = 'lazy' } = Astro.props;
+const { portada, portadaAlt, orden } = serie.data;
+const tonos = ['#a01a42', '#17687a', '#4a329a', '#97590f'];
+const tono = tonos[orden % tonos.length];
+---
+
+<div class="portada" style={`--tono: ${tono}`}>
+  {
+    portada ? (
+      <Image class="portada__imagen" src={portada} alt={portadaAlt ?? ''} widths={[480, 800, 1200]} sizes={sizes} loading={carga} />
+    ) : (
+      <div class="portada__provisional" aria-hidden="true">
+        <Estrella tam={56} />
+      </div>
+    )
+  }
+  <div class="portada__logo">
+    <LogoSerie serie={serie} alto={24} />
+  </div>
+</div>
+
+<style>
+  .portada {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--noche-2);
+  }
+
+  .portada__imagen {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .portada__provisional {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    background:
+      radial-gradient(1.5px 1.5px at 18% 28%, rgba(255, 240, 210, 0.8), transparent 60%),
+      radial-gradient(1px 1px at 72% 18%, rgba(255, 240, 210, 0.7), transparent 60%),
+      radial-gradient(1.5px 1.5px at 84% 66%, rgba(247, 207, 122, 0.8), transparent 60%),
+      radial-gradient(1px 1px at 34% 74%, rgba(255, 240, 210, 0.6), transparent 60%),
+      radial-gradient(ellipse 75% 85% at 50% 40%, var(--tono), transparent 75%),
+      var(--noche-2);
+  }
+
+  .portada__logo {
+    position: absolute;
+    left: 0.75rem;
+    bottom: 0.75rem;
+  }
+</style>

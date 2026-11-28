@@ -1,13 +1,11 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Estrella from '../../components/Estrella.astro';
-import LogoSerie from '../../components/LogoSerie.astro';
-import { seriesConTutoriales, urlTutorial } from '../../lib/tutoriales';
+import PortadaSerie from '../../components/PortadaSerie.astro';
+import { cuantos, duracion, minutosDe, seriesConTutoriales, urlSerie } from '../../lib/tutoriales';
 
-// Cada ficha de src/content/series/ es un bloque; sus tutoriales salen de src/content/tutoriales/<serie>/.
+// Una tarjeta por ficha de src/content/series/; sus tutoriales se listan en /tutoriales/<serie>/.
 const bloques = await seriesConTutoriales();
-const duracion = (min: number) =>
-  min < 60 ? `${min} min` : `${Math.floor(min / 60)} h${min % 60 ? ` ${min % 60} min` : ''}`;
 ---
 
 <Base
@@ -19,48 +17,29 @@ const duracion = (min: number) =>
     <h1>Guías cortas para ponerte en marcha</h1>
     <p class="cabeza__entrada">
       Los talleres son un recorrido completo. Los tutoriales son piezas sueltas: cada uno resuelve una cosa
-      concreta y lo puedes hacer en una sentada. Empieza por el primero de cada serie o salta al que necesites.
+      concreta y lo puedes hacer en una sentada. Elige una serie.
     </p>
   </section>
 
-  {
-    bloques.map(({ serie, tutoriales }) => {
-      const minutos = tutoriales.reduce((suma, t) => suma + t.data.minutos, 0);
-      return (
-        <section class="contenedor serie" id={serie.id} aria-labelledby={`titulo-${serie.id}`}>
-          <header class="serie__cabeza">
-            <div class="serie__logo">
-              <LogoSerie serie={serie} alto={44} />
-            </div>
-            <span class="etiqueta">{serie.data.etiqueta}</span>
-            <h2 id={`titulo-${serie.id}`}>{serie.data.titulo}</h2>
-            <p class="serie__descripcion">{serie.data.descripcion}</p>
-            <p class="serie__datos">
-              {tutoriales.length} tutoriales · {duracion(minutos)} en total
-            </p>
-          </header>
-          <ol class="lista">
-            {tutoriales.map((t, i) => (
-              <li>
-                <a class="tarjeta lista__tarjeta" href={urlTutorial(t)}>
-                  <span class="lista__n" aria-hidden="true">
-                    {i + 1}
-                  </span>
-                  <span class="lista__texto">
-                    <span class="lista__titulo">{t.data.titulo}</span>
-                    <span class="lista__resumen">{t.data.resumen}</span>
-                    <span class="lista__datos">
-                      <Estrella tam={14} /> {t.data.nivel} · {t.data.minutos} min
-                    </span>
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ol>
-        </section>
-      );
-    })
-  }
+  <ul class="contenedor series">
+    {
+      bloques.map(({ serie, tutoriales }, i) => (
+        <li id={serie.id}>
+          <a class="tarjeta serie" href={urlSerie(serie.id)}>
+            <PortadaSerie serie={serie} sizes="(min-width: 760px) 32rem, 100vw" carga={i < 2 ? 'eager' : 'lazy'} />
+            <span class="serie__texto">
+              <span class="etiqueta">{serie.data.etiqueta}</span>
+              <h2 class="serie__titulo">{serie.data.titulo}</h2>
+              <span class="serie__descripcion">{serie.data.descripcion}</span>
+              <span class="serie__datos">
+                <Estrella tam={14} /> {cuantos(tutoriales.length)} · {duracion(minutosDe(tutoriales))}
+              </span>
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
 </Base>
 
 <style>
@@ -74,94 +53,70 @@ const duracion = (min: number) =>
     color: var(--texto-2);
   }
 
-  .serie {
-    padding-top: 3rem;
-    scroll-margin-top: 5rem;
-  }
-
-  .serie__cabeza {
-    max-width: var(--ancho-texto);
-    margin-bottom: 1.75rem;
-  }
-
-  .serie__logo:not(:empty) {
-    margin-bottom: 1.25rem;
-  }
-
-  .serie__descripcion {
-    color: var(--texto-2);
-  }
-
-  .serie__datos {
-    font-size: 0.92rem;
-    color: var(--texto-3);
-    margin: 0;
-  }
-
-  .lista {
+  .series {
     list-style: none;
-    padding: 0;
-    margin: 0;
+    margin-block: 1.5rem 0;
     display: grid;
-    gap: 1rem;
+    gap: 1.5rem;
+  }
+
+  .series li {
+    scroll-margin-top: 6rem;
   }
 
   @media (min-width: 760px) {
-    .lista {
+    .series {
       grid-template-columns: 1fr 1fr;
     }
   }
 
-  .lista__tarjeta {
+  .serie {
     display: flex;
-    gap: 1rem;
+    flex-direction: column;
     height: 100%;
-    padding: 1.25rem;
+    padding: 0;
+    overflow: hidden;
     text-decoration: none;
     color: var(--texto);
     transition: border-color 0.15s ease, transform 0.15s ease;
   }
 
-  .lista__tarjeta:hover {
+  .serie:hover {
     border-color: var(--linea-fuerte);
     color: var(--texto);
     transform: translateY(-2px);
   }
 
-  .lista__n {
-    flex-shrink: 0;
-    display: grid;
-    place-items: center;
-    width: 2.2rem;
-    height: 2.2rem;
-    border-radius: 50%;
-    border: 1px solid var(--linea-fuerte);
-    color: var(--oro);
-    font-family: var(--f-titulo);
-    font-weight: 600;
+  .serie__texto {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 1.25rem;
   }
 
-  .lista__texto {
-    display: grid;
-    gap: 0.35rem;
+  .serie__titulo {
+    font-size: 1.45rem;
+    margin: 0;
   }
 
-  .lista__titulo {
-    font-family: var(--f-titulo);
-    font-size: 1.2rem;
-    font-weight: 600;
-    line-height: 1.25;
-  }
-
-  .lista__resumen {
+  .serie__descripcion {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
     color: var(--texto-2);
     font-size: 0.98rem;
   }
 
-  .lista__datos {
+  .serie__datos {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
+    margin-top: auto;
+    padding-top: 0.5rem;
     font-size: 0.85rem;
     color: var(--texto-3);
   }
