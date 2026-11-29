@@ -158,7 +158,7 @@ git add .
 git status
 ```
 
-`git add .` prepara todo lo que no esté ignorado y `git status` te lo muestra. **Lee esa lista entera.** Es el momento de comprobar que no se ha colado algo indebido. Ten en cuenta que `.gitignore` si debe aparecer en la lista.
+`git add .` prepara todo lo que no esté ignorado y `git status` te lo muestra. **Lee esa lista entera.** Es el momento de comprobar que no se ha colado algo indebido. Ten en cuenta que `.gitignore` sí debe aparecer en la lista.
 
 > **Windows:** es normal ver avisos como `LF will be replaced by CRLF`. Se refieren a la forma de marcar los finales de línea y no impiden seguir.
 
