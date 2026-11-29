@@ -14,6 +14,12 @@ const {
 } = Astro.props;
 const tituloCompleto = titulo === 'Galatar' ? 'Galatar · Aprende, crea, avanza' : `${titulo} · Galatar`;
 const canonica = new URL(Astro.url.pathname, Astro.site);
+
+// Cloudflare Web Analytics: sin cookies, así que no hace falta banner de consentimiento.
+// El token sale en el panel de Cloudflare (Web Analytics › galatar.com) y es público:
+// acaba en el HTML de todas formas. Vacío = no se carga nada.
+const tokenAnalitica = 'c78ab114ce05418fbe29f30807cc4ca3';
+const cargarAnalitica = import.meta.env.PROD && tokenAnalitica !== '';
 ---
 
 <!doctype html>
@@ -36,6 +42,14 @@ const canonica = new URL(Astro.url.pathname, Astro.site);
       href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=JetBrains+Mono:wght@400;600&display=swap"
       rel="stylesheet"
     />
+    {cargarAnalitica && (
+      <script
+        is:inline
+        defer
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon={JSON.stringify({ token: tokenAnalitica })}
+      ></script>
+    )}
   </head>
   <body>
     <a class="saltar sr-only" href="#contenido">Saltar al contenido</a>
