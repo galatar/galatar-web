@@ -2,7 +2,7 @@
 serie: opencode
 orden: 1
 titulo: Instala OpenCode y conéctalo con OpenRouter
-resumen: Instalas el programa en Windows, Mac o Linux, creas tu cuenta en OpenRouter con un poco de crédito y haces la primera pregunta a un modelo barato.
+resumen: Instalas el programa en Windows, Mac o Linux, creas una cuenta en OpenRouter con un poco de crédito y haces la primera pregunta a uno de los cientos de modelos disponibles.
 minutos: 45
 nivel: Principiante
 ---
@@ -15,8 +15,10 @@ como herramienta de terminal, aplicación de escritorio y aplicación web.
 ## Qué necesitas
 
 - Un ordenador con Windows 10 u 11, macOS o Linux.
+
 - Una terminal. En Windows, **PowerShell**, que ya viene instalada (búscala en el menú Inicio). En Mac y Linux, la aplicación *Terminal*.
-- Una tarjeta para añadir entre 5 y 10 $ de crédito en OpenRouter. Con eso tienes para muchas horas de pruebas con un modelo barato.
+
+- Una tarjeta para añadir entre 5 y 10 \$ de crédito en OpenRouter. Con eso tienes para muchas horas de pruebas con un modelo barato.
 
 > Esta serie usa **OpenCode 2**. Si encuentras guías antiguas con `npm install -g opencode-ai` o con el comando `/init`, son de la versión 1.
 
@@ -40,6 +42,7 @@ Si el segundo comando te devuelve un número que empieza por 2, ya está instala
 Es una protección de Windows que bloquea los atajos que crea `npm`. Tienes dos salidas:
 
 - Escribir `opencode.cmd` en lugar de `opencode`. Funciona igual.
+
 - Permitir los scripts locales solo para tu usuario, una vez y para siempre:
 
 ```powershell
@@ -75,7 +78,9 @@ Si el segundo comando te devuelve un número que empieza por 2, ya está instala
 Las dos versiones usan el mismo comando, `opencode`, así que no pueden convivir. Quita la 1 antes de instalar la 2:
 
 - Si la instalaste con npm: `npm uninstall -g opencode-ai`.
+
 - Si la instalaste con Homebrew: `brew uninstall opencode`.
+
 - Si usaste el instalador `curl`, no hace falta: el de la 2 sustituye a la 1.
 
 Tu configuración, tus `AGENTS.md` y tus skills siguen sirviendo. La clave de OpenRouter que ya tenías conectada se importa sola la primera vez que abres la 2.
@@ -98,7 +103,7 @@ OpenCode no trae un modelo de IA propio: se conecta al proveedor que elijas. Ope
 
 1. Entra en [openrouter.ai](https://openrouter.ai) y crea una cuenta. Puedes entrar con Google o con GitHub.
 2. Ve a **Keys** y pulsa **Create API Key**. Copia la clave, que empieza por `sk-or-`.
-3. Ve a **Credits** y añade entre 5 y 10 $.
+3. Ve a **Credits** y añade entre 5 y 10 \$.
 
 > **Trata la clave como una contraseña.** Quien la tenga puede gastar tu crédito. No la pegues en documentos, correos ni repositorios.
 
@@ -160,6 +165,10 @@ OpenCode 2 funciona con un pequeño servicio en segundo plano que arranca solo. 
 ## Comprueba que lo tienes
 
 - `opencode --version` responde con un número que empieza por 2.
+
 - Tu clave de OpenRouter está conectada.
+
 - Tienes crédito visible en OpenRouter.
+
 - El modelo te ha contestado al menos una vez.
+
