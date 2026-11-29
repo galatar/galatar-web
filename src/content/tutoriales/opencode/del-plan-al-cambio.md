@@ -59,10 +59,10 @@ Deshace tu última petición y los cambios que trajo, y te devuelve la petición
 ```text
 /models      cambiar de modelo        Ctrl+T      más o menos potencia
 /new         sesión limpia            Shift+Tab   plan ⇄ build
-/compact     resumir y seguir         /btw        pregunta al margen
+Ctrl+X C     resumir y seguir         /btw        pregunta al margen
 @archivo     darle un archivo         !comando    ejecutar en la terminal
 @skill       cargar una skill         /undo       deshacer (necesita git)
-/exit        salir                    Ctrl+P      todo lo demás
+Ctrl+C       salir                    Ctrl+P      todo lo demás
 ```
 
 Y las cinco costumbres que más ayudan:

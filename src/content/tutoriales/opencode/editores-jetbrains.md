@@ -34,7 +34,7 @@ Para copiar la ruta de un archivo, haz clic derecho sobre él en el panel del pr
 
 ## Paso 3 (opcional). Usa el editor para escribir peticiones largas
 
-El comando `/editor` (o `Ctrl+X` y después `E`) abre un editor de texto para redactar una petición larga: escribes, guardas, cierras y el texto vuelve a OpenCode listo para enviar. `/export` hace algo parecido con la conversación entera, para revisarla. Puedes decirle que use tu editor:
+El comando `/editor` (o `Ctrl+X` y después `E`) abre un editor de texto para redactar una petición larga: escribes, guardas, cierras y el texto vuelve a OpenCode listo para enviar. `Ctrl+X` y después `X` hace algo parecido con la conversación entera: la abre en el editor para que la revises. Puedes decirle que use tu editor:
 
 En Mac y Linux:
 

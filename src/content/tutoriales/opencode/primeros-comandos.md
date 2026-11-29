@@ -56,19 +56,19 @@ Cada sesión acumula lo que has hablado, los archivos que ha leído y los result
 /new
 ```
 
-`/new` (o `/clear`) abre una sesión nueva y vacía. La regla es sencilla: **tarea nueva, sesión nueva**.
+`/new` (o el atajo `Ctrl+X` y después `N`) abre una sesión nueva y vacía. La regla es sencilla: **tarea nueva, sesión nueva**.
 
-## /exit para salir
+## Salir
 
-```text
-/exit
-```
-
-También valen `/quit` y `/q`.
+Con la caja de texto vacía, pulsa `Ctrl+C`. También vale `Ctrl+X` y después `Q`.
 
 ## Ctrl+P para todo lo demás
 
 No hace falta memorizar nada más. Escribe `/` y verás la lista de comandos, que se filtra según escribes. `Ctrl+P` abre la paleta con todas las acciones disponibles.
+
+## Lo que hace el agente, plegado
+
+Cuando el agente lee archivos o ejecuta comandos, OpenCode resume cada grupo de pasos en una sola fila que puedes desplegar. Así la conversación se lee mejor y no se llena de resultados intermedios. En el tutorial siguiente verás cómo verlo todo si lo necesitas.
 
 ## Practica
 
@@ -77,4 +77,4 @@ Haz estas cuatro cosas seguidas, en este orden:
 1. `!ls -la` (o `!dir` en Windows) y pregúntale qué ve.
 2. `Hola, ¿qué contiene @` y el nombre de un archivo de tu proyecto.
 3. `/new`, y comprueba que ya no recuerda lo anterior.
-4. `/exit`.
+4. Sal con `Ctrl+C`.

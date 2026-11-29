@@ -21,7 +21,7 @@ Recorre este proyecto y escribe un AGENTS.md en la raíz para que otro agente lo
 
 Basta con hacerlo **una vez por proyecto**. Si el proyecto cambia mucho, pídele que lo actualice.
 
-> En OpenCode 1 esto se hacía con el comando `/init`, que en la versión 2 ya no existe. Y si en tu proyecto hay un `CLAUDE.md` de otro agente, OpenCode 2 no lo lee: pídele que pase su contenido a `AGENTS.md`.
+> En OpenCode 1 esto se hacía con el comando `/init`, que en la versión 2 ya no existe. Si en tu proyecto ya hay un `CLAUDE.md` de otro agente, OpenCode lo usa cuando no encuentra `AGENTS.md`. Aun así, conviene tener `AGENTS.md`, que es el nombre que entienden casi todos los agentes: pídele que pase a él el contenido.
 
 ## Paso 2. Ponlo a prueba
 

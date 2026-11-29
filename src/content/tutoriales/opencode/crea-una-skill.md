@@ -38,13 +38,13 @@ description: Qué hace y cuándo usarla. Sé concreto, porque el agente decide p
 
 Tres reglas para que funcione:
 
-- El nombre de la **carpeta** es el identificador de la skill. Escríbelo en minúsculas y con guiones, sin espacios ni tildes: `scripts-oficina`. El campo `name` es solo el nombre que se muestra.
+- El nombre de la **carpeta** que contiene `SKILL.md` es el identificador de la skill (si la metes en una subcarpeta para agruparla, esa subcarpeta no cuenta). Escríbelo en minúsculas y con guiones, sin espacios ni tildes: `scripts-oficina`. El campo `name` es solo el nombre que se muestra.
 - Sin `description`, el agente no sabe que la skill existe y nunca la usará por su cuenta.
 - El archivo se llama `SKILL.md`, en mayúsculas.
 
 ## Paso 1. Instala una que ya exista
 
-La forma más rápida de ver cómo funciona es copiar una carpeta de skill que alguien ya haya escrito dentro de `.opencode/skills/` de tu proyecto. Arranca OpenCode y escribe `/skills`: deberías verla en la lista. Después pídele algo que encaje con su descripción.
+La forma más rápida de ver cómo funciona es copiar una carpeta de skill que alguien ya haya escrito dentro de `.opencode/skills/` de tu proyecto. Arranca OpenCode y pregúntale `¿Qué skills tienes disponibles?`: debería nombrarla. Después pídele algo que encaje con su descripción.
 
 ## Paso 2. Escribe la tuya
 

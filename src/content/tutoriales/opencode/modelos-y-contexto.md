@@ -26,7 +26,7 @@ Si lo quieres para todos tus proyectos, pon lo mismo en el archivo general, `~/.
 
 Muchos modelos tienen variantes: `low`, `medium`, `high` y a veces `max`. Cuanto más alta, más piensa antes de responder, y por tanto tarda más y cuesta más.
 
-Pulsa `Ctrl+T` para ir pasando de una variante a otra, o escribe `/variants` para elegirla de una lista.
+Pulsa `Ctrl+T` para ir pasando de una variante a otra. La que tengas elegida aparece junto al nombre del modelo.
 
 **Haz la prueba.** Pregunta lo mismo dos veces, una con `low` y otra con `high`:
 
@@ -38,16 +38,16 @@ Compara el tiempo, el detalle de la respuesta y el gasto en OpenRouter. Una buen
 
 ## Ver cómo razona
 
-Pulsa `Ctrl+P`, escribe `thinking` y elige la opción que despliega o pliega el razonamiento del modelo. Solo cambia lo que ves en pantalla; la potencia sigue siendo la que hayas elegido con `Ctrl+T`.
+OpenCode pliega el razonamiento del modelo y los pasos que da (archivos leídos, comandos) en filas resumidas. Puedes desplegar cada una para ver qué ha pensado.
 
-> Si vienes de OpenCode 1: allí `/thinking` mostraba el razonamiento. En la 2 es otro nombre de `/variants` y sirve para cambiar la potencia.
+Si prefieres verlo todo desplegado, pulsa `Ctrl+P`, busca **Verbosity** y súbelo a `medium` o `high`. Solo cambia lo que ves en pantalla; la potencia sigue siendo la que hayas elegido con `Ctrl+T`.
 
 ## Cuidar el contexto
 
 Una sesión con veinte archivos leídos y montones de resultados de comandos da peores respuestas y gasta más tokens. Tienes dos herramientas:
 
 - `/new`: sesión limpia. Para cambiar de tarea.
-- `/compact`: resume la sesión actual y sigue a partir del resumen. Para cuando estás a mitad de una tarea larga y no quieres perder el hilo.
+- `Ctrl+X` y después `C`: resume la sesión actual y sigue a partir del resumen. Para cuando estás a mitad de una tarea larga y no quieres perder el hilo.
 
 OpenCode también compacta solo cuando la sesión se acerca al límite del modelo. Hacerlo tú antes te deja elegir el momento.
 
@@ -72,12 +72,12 @@ Contesta con lo que ya sabe de la sesión, pero la pregunta y la respuesta no se
 | Quiero... | Escribo |
 |---|---|
 | Cambiar de modelo | `/models` o `Ctrl+X M` |
-| Más o menos potencia | `Ctrl+T` o `/variants` |
-| Ver el razonamiento | `Ctrl+P` y busco *thinking* |
+| Más o menos potencia | `Ctrl+T` |
+| Verlo todo desplegado | `Ctrl+P` y busco *Verbosity* |
 | Sesión limpia | `/new` o `Ctrl+X N` |
-| Resumir y seguir | `/compact` o `Ctrl+X C` |
+| Resumir y seguir | `Ctrl+X C` |
 | Una pregunta al margen | `/btw` |
 | Retomar una sesión | `/sessions` o `Ctrl+X L` |
-| Deshacer un cambio | `/undo` |
-| Salir | `/exit` |
-| Ver todo lo demás | `/help` o `Ctrl+P` |
+| Deshacer un cambio | `/undo` o `Ctrl+X U` |
+| Salir | `Ctrl+C` o `Ctrl+X Q` |
+| Ver todo lo demás | `Ctrl+P` |

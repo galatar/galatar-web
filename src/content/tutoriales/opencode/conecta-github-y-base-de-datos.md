@@ -15,7 +15,7 @@ MCP (Model Context Protocol) es una forma estándar de darle herramientas nuevas
 
 ## Dónde se configuran
 
-En `opencode.json`, bajo `mcp` → `servers`. Puede ser el de la raíz de tu proyecto o el general, en `~/.config/opencode/`. Después de editarlo, escribe `/reload` dentro de OpenCode para que lea los cambios.
+En `opencode.json`, bajo `mcp` → `servers`. Puede ser el de la raíz de tu proyecto o el general, en `~/.config/opencode/`. No hace falta reiniciar: OpenCode lee los cambios en cuanto guardas el archivo. Si alguna vez no los ve, escribe `opencode reload` en otra terminal.
 
 Para ver cómo están tus servidores, escribe `/mcps` dentro de OpenCode o `opencode mcp list` en la terminal.
 

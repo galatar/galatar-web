@@ -88,7 +88,9 @@ Escribe:
 opencode
 ```
 
-Verás la interfaz de OpenCode dentro de la terminal. Para salir, escribe `/exit`.
+Verás la interfaz de OpenCode dentro de la terminal. La primera vez te enseña las novedades de la versión; si quieres volver a verlas, escribe `/highlights`.
+
+Para salir, pulsa `Ctrl+C` con la caja de texto vacía, o `Ctrl+X` y después `Q`.
 
 ## Paso 2. Crea tu cuenta en OpenRouter
 
@@ -115,7 +117,9 @@ opencode
 ```
 
 1. Busca **OpenRouter** en la lista y pulsa Intro.
-2. Pega tu clave `sk-or-...` y pulsa Intro.
+2. Pega tu clave `sk-or-...` y pulsa Intro (o el botón **Submit**).
+
+`/login` y `/auth` abren la misma ventana, por si te acuerdas antes de esos nombres.
 
 OpenCode guarda la clave en su base de datos interna, dentro de tu carpeta de usuario, así que no tendrás que volver a pegarla. Para ver qué proveedores tienes conectados, sal de OpenCode y escribe `opencode auth list`.
 
