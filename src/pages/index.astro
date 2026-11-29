@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Estrella from '../components/Estrella.astro';
 import logo from '../assets/logo-avatar-galatar.png';
+import fondoCierre from '../assets/hero.png';
 import { talleres as todosLosTalleres, urlTaller } from '../lib/talleres';
 
 // El mapa sale de src/content/talleres/: cada ficha es una estrella.
@@ -104,6 +105,7 @@ const pasos = [
 
   <section class="cierre contenedor">
     <div class="tarjeta cierre__caja">
+      <Image src={fondoCierre} alt="" widths={[800, 1600]} sizes="(min-width: 68rem) 65rem, 100vw" class="cierre__fondo" />
       <Estrella tam={36} />
       <h2>Una herramienta que puedas usar mañana</h2>
       <p>
@@ -275,6 +277,9 @@ const pasos = [
   }
 
   .cierre__caja {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     text-align: center;
     padding: 3rem 1.5rem;
     display: flex;
@@ -285,12 +290,24 @@ const pasos = [
       linear-gradient(180deg, rgba(31, 18, 33, 0.9), rgba(21, 12, 23, 0.9));
   }
 
+  /* Mismo tratamiento que la cabecera del taller. */
+  .cierre__fondo {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.22;
+    filter: saturate(0.6) hue-rotate(-20deg);
+  }
+
   .cierre__caja :global(.estrella) {
     margin-bottom: 1rem;
   }
 
   .cierre__caja p {
-    color: var(--texto-2);
+    color: var(--texto);
     max-width: 36rem;
     margin-bottom: 1.75rem;
   }
