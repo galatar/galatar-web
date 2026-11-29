@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import logo from '../assets/logo-cabecera.png';
+import Analytics from '@vercel/analytics/astro';
 import '../styles/global.css';
 
 interface Props {
@@ -50,6 +51,8 @@ const cargarAnalitica = import.meta.env.PROD && tokenAnalitica !== '';
         data-cf-beacon={JSON.stringify({ token: tokenAnalitica })}
       ></script>
     )}
+    <!-- Vercel Web Analytics: también sin cookies. Hay que activarlo en el panel del proyecto. -->
+    <Analytics />
   </head>
   <body>
     <a class="saltar sr-only" href="#contenido">Saltar al contenido</a>
