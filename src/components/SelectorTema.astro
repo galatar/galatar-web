@@ -1,0 +1,100 @@
+---
+// Botón de tema claro/oscuro. Sin elección guardada, la web sigue al sistema.
+// Solo se guarda la elección cuando difiere del sistema; volver a él la borra.
+---
+
+<button type="button" class="tema" data-selector-tema hidden>
+  <span class="tema__en-oscuro">
+    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <circle cx="12" cy="12" r="4"></circle>
+      <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.5 1.5M17.6 17.6l1.5 1.5M19.1 4.9l-1.5 1.5M6.4 17.6l-1.5 1.5"></path>
+    </svg>
+    <span class="sr-only">Cambiar a tema claro</span>
+  </span>
+  <span class="tema__en-claro">
+    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+      <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"></path>
+    </svg>
+    <span class="sr-only">Cambiar a tema oscuro</span>
+  </span>
+</button>
+
+<script>
+  const CLAVE = 'galatar:tema';
+  const meta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]')!;
+  const barra = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')!;
+  const boton = document.querySelector<HTMLButtonElement>('[data-selector-tema]')!;
+  const sistemaClaro = matchMedia('(prefers-color-scheme: light)');
+
+  const esTema = (v: string | null) => v === 'light' || v === 'dark';
+  const delSistema = () => (sistemaClaro.matches ? 'light' : 'dark');
+  const visible = () => (esTema(meta.content) ? meta.content : delSistema());
+
+  function aplicar(eleccion: string | null) {
+    meta.content = esTema(eleccion) ? eleccion! : 'light dark';
+    // El color de la barra del navegador en móvil: el fondo de cada tema.
+    barra.content = visible() === 'light' ? '#fbf6ee' : '#0b0710';
+  }
+
+  boton.addEventListener('click', () => {
+    const destino = visible() === 'light' ? 'dark' : 'light';
+    const eleccion = destino === delSistema() ? null : destino;
+    aplicar(eleccion);
+    // Sin almacenamiento el tema cambia igual, solo que no se recuerda.
+    try {
+      if (eleccion) localStorage.setItem(CLAVE, eleccion);
+      else localStorage.removeItem(CLAVE);
+    } catch {}
+  });
+
+  sistemaClaro.addEventListener('change', () => aplicar(meta.content));
+  window.addEventListener('storage', (e) => {
+    if (e.key === CLAVE || e.key === null) aplicar(e.newValue);
+  });
+
+  aplicar(meta.content);
+  boton.hidden = false;
+</script>
+
+<style>
+  .tema {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border: 1px solid var(--linea-fuerte);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--oro);
+    cursor: pointer;
+  }
+
+  .tema[hidden] {
+    display: none;
+  }
+
+  .tema:hover {
+    border-color: var(--oro);
+  }
+
+  .tema__en-oscuro {
+    display: var(--ver-en-oscuro);
+  }
+
+  .tema__en-claro {
+    display: var(--ver-en-claro);
+  }
+
+  .tema svg {
+    display: block;
+  }
+
+  @media (max-width: 560px) {
+    .tema {
+      width: 2.25rem;
+      height: 2.25rem;
+    }
+  }
+</style>

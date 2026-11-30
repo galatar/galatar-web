@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import logo from '../assets/logo-cabecera.png';
 import Analytics from '@vercel/analytics/astro';
+import SelectorTema from '../components/SelectorTema.astro';
 import '../styles/global.css';
 
 interface Props {
@@ -28,6 +29,16 @@ const cargarAnalitica = import.meta.env.PROD && tokenAnalitica !== '';
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <!-- Aplica el tema guardado antes de pintar, para que no haya parpadeo. -->
+    <script is:inline>
+      try {
+        const tema = localStorage.getItem('galatar:tema');
+        if (tema === 'light' || tema === 'dark') {
+          document.querySelector('meta[name="color-scheme"]').content = tema;
+        }
+      } catch {}
+    </script>
     <title>{tituloCompleto}</title>
     <meta name="description" content={descripcion} />
     <link rel="canonical" href={canonica} />
@@ -62,13 +73,16 @@ const cargarAnalitica = import.meta.env.PROD && tokenAnalitica !== '';
           <Image src={logo} alt="" width={70} height={70} densities={[1, 2]} loading="eager" class="marca__logo" />
           <span class="marca__nombre">Galatar</span>
         </a>
-        <nav aria-label="Principal">
-          <ul class="menu">
-            <li><a href="/#mapa">Talleres</a></li>
-            <li><a href="/tutoriales/">Tutoriales</a></li>
-            <li><a href="/#metodo">Cómo enseñamos</a></li>
-          </ul>
-        </nav>
+        <div class="cabecera__acciones">
+          <nav aria-label="Principal">
+            <ul class="menu">
+              <li><a href="/#mapa">Talleres</a></li>
+              <li><a href="/tutoriales/">Tutoriales</a></li>
+              <li><a href="/#metodo">Cómo enseñamos</a></li>
+            </ul>
+          </nav>
+          <SelectorTema />
+        </div>
       </div>
     </header>
 
@@ -96,8 +110,8 @@ const cargarAnalitica = import.meta.env.PROD && tokenAnalitica !== '';
     height: auto;
     clip: auto;
     padding: 0.5rem 1rem;
-    background: var(--oro);
-    color: #1a0d05;
+    background: var(--boton);
+    color: var(--boton-texto);
     z-index: 10;
     border-radius: 8px;
   }
@@ -106,7 +120,7 @@ const cargarAnalitica = import.meta.env.PROD && tokenAnalitica !== '';
     position: sticky;
     top: 0;
     z-index: 5;
-    background: rgba(11, 7, 16, 0.78);
+    background: var(--cabecera);
     backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--linea);
   }
@@ -141,6 +155,12 @@ const cargarAnalitica = import.meta.env.PROD && tokenAnalitica !== '';
     letter-spacing: 0.01em;
   }
 
+  .cabecera__acciones {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
   .menu {
     display: flex;
     gap: 1.25rem;
@@ -163,8 +183,11 @@ const cargarAnalitica = import.meta.env.PROD && tokenAnalitica !== '';
 
   /* Con tres enlaces no caben logo, nombre y menú: en móvil queda solo el logo. */
   @media (max-width: 560px) {
-    .menu { gap: 0.85rem; font-size: 0.88rem; }
+    .cabecera__fila { gap: 0.5rem; }
+    .cabecera__acciones { gap: 0.6rem; }
+    .menu { gap: 0.7rem; font-size: 0.83rem; }
     .marca__nombre { display: none; }
+    .marca__logo { width: 3rem; height: 3rem; }
   }
 
   .pie {

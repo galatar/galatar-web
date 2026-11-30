@@ -1,16 +1,27 @@
+/* Cada color lleva sus dos valores: light-dark(claro, oscuro).
+   Manda `color-scheme`: por defecto el del sistema, o el que elija el visitante. */
 :root {
-  --noche: #0b0710;
-  --noche-2: #150c17;
-  --noche-3: #1f1221;
+  --noche: light-dark(#fbf6ee, #0b0710);
+  --noche-2: light-dark(#f4ebdd, #150c17);
+  --noche-3: light-dark(#eee2d1, #1f1221);
   --granate: #a01a42;
   --granate-osc: #5e0f26;
-  --oro: #f0b13f;
-  --oro-suave: #f7cf7a;
-  --texto: #f3ede4;
-  --texto-2: #bdb2b8;
-  --texto-3: #8a7f86;
-  --linea: rgba(240, 177, 63, 0.16);
-  --linea-fuerte: rgba(240, 177, 63, 0.38);
+  /* Acentos de texto y bordes. En claro son ámbar oscuro y granate para que se lean. */
+  --oro: light-dark(#875400, #f0b13f);
+  --oro-suave: light-dark(#8c1639, #f7cf7a);
+  --texto: light-dark(#241320, #f3ede4);
+  --texto-2: light-dark(#52404b, #bdb2b8);
+  --texto-3: light-dark(#6f5d67, #8a7f86);
+  --linea: light-dark(rgba(122, 70, 20, 0.18), rgba(240, 177, 63, 0.16));
+  --linea-fuerte: light-dark(rgba(135, 84, 0, 0.45), rgba(240, 177, 63, 0.38));
+  --tarjeta-1: light-dark(rgba(255, 255, 255, 0.9), rgba(31, 18, 33, 0.85));
+  --tarjeta-2: light-dark(rgba(255, 252, 247, 0.9), rgba(21, 12, 23, 0.85));
+  --cabecera: light-dark(rgba(251, 246, 238, 0.85), rgba(11, 7, 16, 0.78));
+  /* Rellenos dorados con su texto: iguales en los dos temas. */
+  --boton: #f0b13f;
+  --boton-hover: #f7cf7a;
+  --boton-texto: #1a0d05;
+  --sobre-granate: #f3ede4;
 
   --f-titulo: 'Fraunces', Georgia, serif;
   --f-texto: 'Atkinson Hyperlegible', system-ui, sans-serif;
@@ -19,7 +30,33 @@
   --ancho: 68rem;
   --ancho-texto: 42rem;
   --radio: 14px;
+  color-scheme: light dark;
+  --opacidad-fondo: 0.22;
+  --ver-en-claro: none;
+  --ver-en-oscuro: block;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --opacidad-fondo: 0.12;
+    --ver-en-claro: block;
+    --ver-en-oscuro: none;
+  }
+}
+
+/* Elección del visitante: la escribe SelectorTema en <meta name="color-scheme">. */
+:root:has(> head > meta[name='color-scheme'][content='light']) {
+  color-scheme: light;
+  --opacidad-fondo: 0.12;
+  --ver-en-claro: block;
+  --ver-en-oscuro: none;
+}
+
+:root:has(> head > meta[name='color-scheme'][content='dark']) {
   color-scheme: dark;
+  --opacidad-fondo: 0.22;
+  --ver-en-claro: none;
+  --ver-en-oscuro: block;
 }
 
 *,
@@ -38,14 +75,14 @@ body {
   min-height: 100vh;
   background-color: var(--noche);
   background-image:
-    radial-gradient(1px 1px at 12% 18%, rgba(255, 240, 210, 0.55), transparent 60%),
-    radial-gradient(1px 1px at 78% 9%, rgba(255, 240, 210, 0.45), transparent 60%),
-    radial-gradient(1.5px 1.5px at 64% 31%, rgba(247, 207, 122, 0.6), transparent 60%),
-    radial-gradient(1px 1px at 30% 52%, rgba(255, 240, 210, 0.35), transparent 60%),
-    radial-gradient(1px 1px at 88% 61%, rgba(255, 240, 210, 0.4), transparent 60%),
-    radial-gradient(1.5px 1.5px at 6% 77%, rgba(247, 207, 122, 0.45), transparent 60%),
-    radial-gradient(1px 1px at 47% 88%, rgba(255, 240, 210, 0.3), transparent 60%),
-    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(160, 26, 66, 0.28), transparent 70%);
+    radial-gradient(1px 1px at 12% 18%, light-dark(rgba(135, 84, 0, 0.28), rgba(255, 240, 210, 0.55)), transparent 60%),
+    radial-gradient(1px 1px at 78% 9%, light-dark(rgba(135, 84, 0, 0.28), rgba(255, 240, 210, 0.45)), transparent 60%),
+    radial-gradient(1.5px 1.5px at 64% 31%, light-dark(rgba(160, 26, 66, 0.22), rgba(247, 207, 122, 0.6)), transparent 60%),
+    radial-gradient(1px 1px at 30% 52%, light-dark(rgba(135, 84, 0, 0.28), rgba(255, 240, 210, 0.35)), transparent 60%),
+    radial-gradient(1px 1px at 88% 61%, light-dark(rgba(135, 84, 0, 0.28), rgba(255, 240, 210, 0.4)), transparent 60%),
+    radial-gradient(1.5px 1.5px at 6% 77%, light-dark(rgba(160, 26, 66, 0.22), rgba(247, 207, 122, 0.45)), transparent 60%),
+    radial-gradient(1px 1px at 47% 88%, light-dark(rgba(135, 84, 0, 0.28), rgba(255, 240, 210, 0.3)), transparent 60%),
+    radial-gradient(ellipse 80% 50% at 50% -10%, light-dark(rgba(240, 177, 63, 0.22), rgba(160, 26, 66, 0.28)), transparent 70%);
   background-attachment: fixed;
   color: var(--texto);
   font-family: var(--f-texto);
@@ -95,6 +132,9 @@ code {
 }
 
 pre {
+  color-scheme: dark;
+  color: var(--texto);
+  background: var(--noche-2);
   font-size: 0.9rem;
   line-height: 1.55;
   padding: 1.1rem 1.25rem;
@@ -132,8 +172,8 @@ pre code { background: none; border: 0; padding: 0; font-size: inherit; }
   gap: 0.5rem;
   padding: 0.8rem 1.35rem;
   border-radius: 999px;
-  background: var(--oro);
-  color: #1a0d05;
+  background: var(--boton);
+  color: var(--boton-texto);
   font-weight: 700;
   text-decoration: none;
   border: 1px solid var(--oro);
@@ -143,7 +183,7 @@ pre code { background: none; border: 0; padding: 0; font-size: inherit; }
   font-weight: 700;
 }
 
-.boton:hover { background: var(--oro-suave); color: #1a0d05; transform: translateY(-1px); }
+.boton:hover { background: var(--boton-hover); color: var(--boton-texto); transform: translateY(-1px); }
 
 .boton--secundario {
   background: transparent;
@@ -154,7 +194,7 @@ pre code { background: none; border: 0; padding: 0; font-size: inherit; }
 .boton--secundario:hover { background: rgba(240, 177, 63, 0.08); color: var(--oro-suave); }
 
 .tarjeta {
-  background: linear-gradient(180deg, rgba(31, 18, 33, 0.85), rgba(21, 12, 23, 0.85));
+  background: linear-gradient(180deg, var(--tarjeta-1), var(--tarjeta-2));
   border: 1px solid var(--linea);
   border-radius: var(--radio);
   padding: 1.5rem;
