@@ -1,7 +1,7 @@
 ---
 serie: opencode
 orden: 2
-titulo: "Tus primeros comandos: @, ! y sesiones"
+titulo: "Primeros comandos de OpenCode, @, ! y sesiones"
 resumen: Aprendes a darle archivos al agente, a ejecutar comandos de la terminal sin salir de OpenCode y a empezar de cero cuando cambias de tarea.
 minutos: 20
 nivel: Principiante

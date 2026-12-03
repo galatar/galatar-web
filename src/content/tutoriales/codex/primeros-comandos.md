@@ -1,7 +1,7 @@
 ---
 serie: codex
 orden: 2
-titulo: "Tus primeros comandos: @, ! y sesiones"
+titulo: "Primeros comandos de Codex, @, ! y sesiones"
 resumen: Aprendes a darle archivos e imágenes al agente, a ejecutar comandos de la terminal sin salir de Codex y a empezar de cero cuando cambias de tarea.
 minutos: 20
 nivel: Principiante
