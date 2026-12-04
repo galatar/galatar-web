@@ -1,7 +1,7 @@
 ---
 serie: codex
 orden: 7
-titulo: Conecta GitHub y tu base de datos con MCP
+titulo: MCP en Codex, conecta GitHub y tu base de datos
 resumen: Añades servidores MCP en config.toml para que el agente consulte las issues de tu repositorio y lea tu base de datos de desarrollo, sin escribir contraseñas en ningún archivo.
 minutos: 40
 nivel: Avanzado

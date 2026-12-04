@@ -1,7 +1,7 @@
 ---
 serie: opencode
 orden: 4
-titulo: Úsalo desde PhpStorm, PyCharm y el resto de JetBrains
+titulo: OpenCode en PhpStorm, PyCharm y el resto de JetBrains
 resumen: Trabajas con OpenCode en la terminal integrada del editor, con el proyecto abierto al lado.
 minutos: 20
 nivel: Principiante

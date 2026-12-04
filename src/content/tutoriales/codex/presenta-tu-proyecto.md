@@ -1,7 +1,7 @@
 ---
 serie: codex
 orden: 6
-titulo: Preséntale tu proyecto con AGENTS.md y siete preguntas
+titulo: AGENTS.md en Codex, preséntale tu proyecto
 resumen: Generas el archivo AGENTS.md, le añades tus normas para que el agente las siga siempre y lo pones a prueba con preguntas de menos a más difíciles.
 minutos: 35
 nivel: Intermedio

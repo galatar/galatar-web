@@ -1,7 +1,7 @@
 ---
 serie: opencode
 orden: 5
-titulo: Preséntale tu proyecto con AGENTS.md y siete preguntas
+titulo: AGENTS.md en OpenCode, preséntale tu proyecto
 resumen: Generas el archivo AGENTS.md para que el agente entienda tu proyecto y lo pones a prueba con preguntas de menos a más difíciles, sin tocar el código.
 minutos: 30
 nivel: Intermedio

@@ -1,7 +1,7 @@
 ---
 serie: codex
 orden: 5
-titulo: Úsalo desde PhpStorm, PyCharm y el resto de JetBrains
+titulo: Codex en PhpStorm, PyCharm y el resto de JetBrains
 resumen: Trabajas con Codex en la terminal integrada del editor, con el proyecto abierto al lado, o desde el chat de IA de JetBrains.
 minutos: 20
 nivel: Principiante

@@ -1,7 +1,7 @@
 ---
 serie: opencode
 orden: 7
-titulo: Conecta GitHub y tu base de datos con MCP
+titulo: MCP en OpenCode, conecta GitHub y tu base de datos
 resumen: Añades servidores MCP para que el agente consulte las issues de tu repositorio y lea tu base de datos de desarrollo, con permisos de solo lectura.
 minutos: 40
 nivel: Avanzado
