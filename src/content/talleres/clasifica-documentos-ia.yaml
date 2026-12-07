@@ -1,4 +1,29 @@
-estado: proximamente
-orden: 6
+estado: disponible
+orden: 4
 titulo: Clasifica documentos con IA
 tarjeta: Que un modelo lea tus PDF y te diga de qué trata cada uno.
+descripcion: >-
+  Taller práctico: un programa en Python lee tus PDF, pregunta a una IA que funciona en tu
+  propio ordenador qué es cada uno y los ordena en carpetas con un índice en Excel.
+etiqueta: PDF + Python + IA local
+entrada: >-
+  Cuarenta PDF con nombres como «escaneo final.pdf» o «descarga (4).pdf». La IA lee cada uno
+  y dice qué es, quién lo manda y de qué trata; Python lo copia a su carpeta con un nombre que
+  se entiende. Y tus documentos no salen de tu ordenador.
+nivel: Intermedio
+portada: ../../assets/hero.png
+enfoque: >-
+  La IA entiende y clasifica; Python lee, comprueba, copia y cuenta. No te fiarás a ciegas:
+  medirás cuántos documentos acierta con un cajón de prueba cuyas respuestas conoces y
+  afinarás las instrucciones hasta que acierte casi todos.
+recursos:
+  - titulo: Cajón de prueba
+    detalle: 40 PDF inventados y sus respuestas
+    archivo: clasifica-documentos-ia/cajon-de-prueba.zip
+  - titulo: Peticiones para la IA
+    detalle: Textos listos para copiar y pegar
+    archivo: clasifica-documentos-ia/peticiones-para-la-ia.pdf
+referencia:
+  - titulo: Solución de referencia
+    detalle: clasificar.py y comparar.py, probados con qwen3.5
+    archivo: clasifica-documentos-ia/solucion-de-referencia.zip
