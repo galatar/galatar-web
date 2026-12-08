@@ -2,13 +2,13 @@
 taller: clasifica-documentos-ia
 modulo: 1
 titulo: Descubre qué puede hacer la IA con tus PDF
-resumen: El cajón de siempre, un reparto de papeles entre Python y la IA, y por qué esta IA va a vivir en tu ordenador.
+resumen: El cajón de sastre de siempre, un reparto de papeles entre Python y la IA, y por qué este modelo de IA va a vivir en tu ordenador.
 minutos: 10
 ---
 
 ## El problema
 
-Todos tenemos un cajón así: una carpeta con decenas de PDF llamados `escaneo final.pdf`, `descarga (4).pdf` o `documento nuevo (2).pdf`. Facturas, presupuestos, contratos y cartas mezclados. Para saber qué hay dentro hay que abrirlos uno a uno, y ordenarlos a mano es una tarde entera.
+Todos tenemos un cajón así: una carpeta con decenas de PDF llamados `escaneo final.pdf`, `descarga (4).pdf` o `documento nuevo (2).pdf`. Facturas, presupuestos, contratos y cartas mezclados. Para saber qué hay dentro hay que abrirlos uno a uno, ordenarlos a mano es una tarde entera.
 
 Un programa normal no puede hacerlo solo. Sabe leer el texto de un PDF, pero no sabe que «Se certifica que el personal ha asistido al curso» es un certificado. Para eso hace falta alguien que **entienda** lo que lee. Ese es el papel de la IA en este taller.
 

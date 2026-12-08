@@ -1,7 +1,7 @@
 estado: disponible
 orden: 4
 titulo: Clasifica documentos con IA
-tarjeta: Que un modelo lea tus PDF y te diga de qué trata cada uno.
+tarjeta: Consigue que un modelo lea tus PDF y te diga de qué trata cada uno.
 descripcion: >-
   Taller práctico: un programa en Python lee tus PDF, pregunta a una IA que funciona en tu
   propio ordenador qué es cada uno y los ordena en carpetas con un índice en Excel.
@@ -9,7 +9,7 @@ etiqueta: PDF + Python + IA local
 entrada: >-
   Cuarenta PDF con nombres como «escaneo final.pdf» o «descarga (4).pdf». La IA lee cada uno
   y dice qué es, quién lo manda y de qué trata; Python lo copia a su carpeta con un nombre que
-  se entiende. Y tus documentos no salen de tu ordenador.
+  se entiende. Y los documentos no salen de tu ordenador.
 nivel: Intermedio
 portada: ../../assets/hero.png
 enfoque: >-
