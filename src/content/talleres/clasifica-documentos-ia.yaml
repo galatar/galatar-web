@@ -11,7 +11,7 @@ entrada: >-
   y dice qué es, quién lo manda y de qué trata; Python lo copia a su carpeta con un nombre que
   se entiende. Y los documentos no salen de tu ordenador.
 nivel: Intermedio
-portada: ../../assets/hero.png
+portada: ../../assets/talleres/clasifica-documentos-ia.jpg
 enfoque: >-
   La IA entiende y clasifica; Python lee, comprueba, copia y cuenta. No te fiarás a ciegas:
   medirás cuántos documentos acierta con un cajón de prueba cuyas respuestas conoces y
