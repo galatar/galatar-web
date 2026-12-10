@@ -10,6 +10,8 @@ minutos: 15
 
 Ollama es un programa gratuito que descarga modelos de IA y los hace funcionar en tu ordenador. Entra en [ollama.com](https://ollama.com), pulsa *Download*, elige tu sistema (Windows, macOS o Linux) e instálalo como cualquier otro programa.
 
+Si lo necesitas, tienes un tutorial más completo en https://juananruiz.com/posts/instalar-ollama-ia-local
+
 Al terminar, abre una terminal y escribe:
 
 ```bash
