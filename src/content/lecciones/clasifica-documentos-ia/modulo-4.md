@@ -22,7 +22,7 @@ Abre una conversación nueva. Si usas un chat, pega tu `probar_ia.py`; si usas u
 
 ```text
 Este es mi probar_ia.py, que funciona bien con un documento:
-[pega el programa]
+[adjunta el fichero a la petición]
 
 A partir de él quiero un programa clasificar.py que haga esto
 con todos los PDF de la carpeta cajon/, en orden alfabético:

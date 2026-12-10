@@ -68,6 +68,9 @@ python probar_ia.py "cajon/escaneo final.pdf"
 python probar_ia.py cajon/001.pdf
 ```
 
+Tardará un poco si el equipo no es muy potente o tiene poca memoria, es el precio que pagamos
+por trabajar con un modelo en local.
+
 Las comillas hacen falta cuando el nombre del archivo tiene espacios. La respuesta tendrá esta forma:
 
 ```json
