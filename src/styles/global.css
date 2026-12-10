@@ -146,6 +146,22 @@ pre {
 
 pre code { background: none; border: 0; padding: 0; font-size: inherit; }
 
+/* El buscador usa los colores de la web, así que sigue el tema claro u oscuro. */
+body {
+  --pf-text: var(--texto);
+  --pf-text-secondary: var(--texto-2);
+  --pf-text-muted: var(--texto-3);
+  --pf-background: var(--noche);
+  --pf-border: var(--linea);
+  --pf-border-focus: var(--linea-fuerte);
+  --pf-hover: var(--noche-3);
+  --pf-mark: var(--oro);
+  --pf-outline-focus: var(--oro);
+  --pf-skeleton: var(--noche-2);
+  --pf-skeleton-shine: var(--noche-3);
+  --pf-font: var(--f-texto);
+}
+
 .contenedor {
   width: 100%;
   max-width: var(--ancho);

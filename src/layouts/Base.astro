@@ -62,6 +62,9 @@ const cargarAnalitica = import.meta.env.PROD && tokenAnalitica !== '';
         data-cf-beacon={JSON.stringify({ token: tokenAnalitica })}
       ></script>
     )}
+    <!-- Buscador (Pagefind): el índice se genera en `npm run build`, así que con `npm run dev` no sale. -->
+    <link rel="stylesheet" href="/pagefind/pagefind-component-ui.css" />
+    <script is:inline type="module" src="/pagefind/pagefind-component-ui.js"></script>
     <!-- Vercel Web Analytics: también sin cookies. Hay que activarlo en el panel del proyecto. -->
     <Analytics />
   </head>
@@ -78,17 +81,20 @@ const cargarAnalitica = import.meta.env.PROD && tokenAnalitica !== '';
             <ul class="menu">
               <li><a href="/#mapa">Talleres</a></li>
               <li><a href="/tutoriales/">Tutoriales</a></li>
-              <li><a href="/#metodo">Cómo enseñamos</a></li>
+              <li class="menu__extra"><a href="/#metodo">Cómo enseñamos</a></li>
             </ul>
           </nav>
+          <pagefind-modal-trigger compact placeholder="Buscar"></pagefind-modal-trigger>
           <SelectorTema />
         </div>
       </div>
     </header>
 
-    <main id="contenido">
+    <main id="contenido" data-pagefind-body>
       <slot />
     </main>
+
+    <pagefind-modal></pagefind-modal>
 
     <footer class="pie">
       <div class="contenedor pie__fila">
@@ -181,11 +187,12 @@ const cargarAnalitica = import.meta.env.PROD && tokenAnalitica !== '';
 
   .menu a { white-space: nowrap; }
 
-  /* Con tres enlaces no caben logo, nombre y menú: en móvil queda solo el logo. */
+  /* En móvil no cabe todo: queda solo el logo y sobra «Cómo enseñamos», que está en la portada. */
   @media (max-width: 560px) {
     .cabecera__fila { gap: 0.5rem; }
     .cabecera__acciones { gap: 0.6rem; }
     .menu { gap: 0.7rem; font-size: 0.83rem; }
+    .menu__extra { display: none; }
     .marca__nombre { display: none; }
     .marca__logo { width: 3rem; height: 3rem; }
   }
