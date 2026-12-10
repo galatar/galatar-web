@@ -82,4 +82,5 @@ pip install pypdf openpyxl ollama
 - `openpyxl` escribe el índice en Excel.
 - `ollama` permite que tu programa hable con el modelo, igual que acabas de hacer tú desde la terminal.
 
-Si el comando falla, pega el error en tu chat de IA como ya sabes hacer.
+Si el comando falla, pega el error en tu chat de IA. La instalación de IA la hemos 
+visto ya en el módulo de un taller más básico: https://galatar.com/talleres/clasifica-documentos-ia/modulo-2/
