@@ -8,7 +8,7 @@ minutos: 20
 
 ## Primero, lo que verá la IA
 
-La IA no ve el PDF como tú, con su logo y sus colores. Solo recibe el texto que Python consigue sacar de él. Antes de preguntarle nada, conviene ver ese texto. Pide este primer programa a tu chat o a tu agente:
+La IA no ve el PDF como tú, con su logo y sus colores. Solo recibe el texto que Python consigue sacar de él. Antes de preguntarle nada, conviene ver ese texto. Pide este primer programa a tu chat o a tu agente de uso habitual (no al de ollama):
 
 ```text
 Contexto: tengo Python con pypdf instalado. Trabajo en una carpeta
