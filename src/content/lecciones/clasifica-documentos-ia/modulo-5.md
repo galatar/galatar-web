@@ -33,7 +33,7 @@ Ejecuta `python comparar.py` y apunta el resultado.
 
 El número importa menos que **por qué** falla. Cuando probamos el taller con `qwen3.5:9b`, el primer resultado fue de 35 aciertos de 40, y los fallos eran de dos clases:
 
-- **Los dos escaneos**, que el programa mandó a `Revisar a mano`. No es un error: es justo lo que le pedimos.
+- **Los dos escaneos**, que el programa mandó a `revisar-a-mano`. No es un error: es justo lo que le pedimos.
 - **Tres cartas clasificadas como «Notificación oficial».** Una empresa de mensajería que avisa de una subida de tarifas, la comunidad de vecinos que convoca una junta... Para la IA, todo aviso sonaba a notificación.
 
 El segundo fallo tiene arreglo, y no está en el programa sino en las instrucciones. Nunca le dijimos a la IA qué diferencia hay entre una notificación oficial y una carta. Un compañero nuevo en la oficina habría dudado igual.
@@ -74,7 +74,7 @@ Tus papeles no son los de Academia Horizonte, así que antes de usar el programa
 Después, el uso diario:
 
 - **Copia tus PDF en `cajon/`** y ejecuta `clasificar.py`. Los originales no se tocan.
-- **Revisa siempre `Revisar a mano`.** Ahí estarán los escaneos y lo que la IA no supo clasificar.
+- **Revisa siempre `revisar-a-mano`.** Ahí estarán los escaneos y lo que la IA no supo clasificar.
 - **Abre cinco documentos al azar** de las otras carpetas y comprueba que están bien colocados.
 - **Tus datos se quedan en casa.** El modelo funciona en tu ordenador, así que puedes usar documentos reales. El índice en Excel, eso sí, contiene esos datos: guárdalo con el mismo cuidado que los PDF.
 

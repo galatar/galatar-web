@@ -49,10 +49,10 @@ Al terminar tendrás una carpeta así:
 clasifica-ia/
 ├── cajon/            ← los PDF tal como llegan (no se tocan)
 ├── ordenado/
-│   ├── Factura/      ← 2026-11-04 Factura - Papelería Arcoíris S.L.pdf
-│   ├── Contrato/
+│   ├── factura/      ← 2026-11-03_factura_papeleria-arcoiris-sl.pdf
+│   ├── contrato/
 │   ├── ...
-│   └── Revisar a mano/
+│   └── revisar-a-mano/
 ├── clasificar.py     ← el programa
 └── indice.xlsx       ← una fila por documento, con enlace a su copia
 ```

@@ -13,8 +13,8 @@ minutos: 20
 Antes de pedir el programa, decide tres cosas, porque van en la petición:
 
 - **Copiar, no mover.** El programa deja el cajón como estaba y pone las copias en otra carpeta. Si algo sale mal, borras la carpeta nueva y no has perdido nada.
-- **Un nombre que se entienda.** Por ejemplo, `2026-11-04 Factura - Papelería Arcoíris S.L.pdf`. Empezar por la fecha hace que el explorador de archivos los ordene solo.
-- **Una carpeta para lo dudoso.** Lo que la IA no pueda leer o no sepa clasificar va a `Revisar a mano`. Mejor diez documentos para mirar que uno guardado en el sitio equivocado.
+- **Un nombre que se entienda y no dé guerra.** Por ejemplo, `2026-11-03_factura_papeleria-arcoiris-sl.pdf`. Empezar por la fecha hace que el explorador de archivos los ordene solo. Y sin espacios, acentos ni puntos (salvo el de `.pdf`), el nombre funciona igual en Windows, en Mac, en la nube o al escribirlo en la terminal, sin comillas.
+- **Una carpeta para lo dudoso.** Lo que la IA no pueda leer o no sepa clasificar va a `revisar-a-mano`. Mejor diez documentos para mirar que uno guardado en el sitio equivocado.
 
 ## La petición
 
@@ -28,15 +28,20 @@ A partir de él quiero un programa clasificar.py que haga esto
 con todos los PDF de la carpeta cajon/, en orden alfabético:
 
 1. Sacar el texto. Si tiene menos de 30 caracteres, no preguntar
-   a la IA: es un escaneo y va a la carpeta «Revisar a mano».
+   a la IA: es un escaneo y va a la carpeta revisar-a-mano.
 2. Preguntar a la IA igual que en probar_ia.py.
 3. Comprobar la respuesta con Python: si el tipo no es uno de los
-   ocho de la lista, el documento va a «Revisar a mano». Si la fecha
+   ocho de la lista, el documento va a revisar-a-mano. Si la fecha
    no es una fecha válida, dejarla vacía.
 4. Copiar (nunca mover) el PDF a ordenado/<tipo>/ con el nombre
-   «AAAA-MM-DD Tipo - Emisor.pdf». Sin fecha, «sin fecha» en su lugar.
-   Quitar del nombre los caracteres que Windows no admite.
-   Si ya existe un archivo con ese nombre, añadir (2), (3)...
+   fecha_tipo_emisor.pdf, por ejemplo
+   2026-11-03_factura_papeleria-arcoiris-sl.pdf. Sin fecha, poner
+   sin-fecha. Carpetas y nombres sin espacios, acentos ni puntos:
+   en minúsculas, solo letras, números y guiones, con guiones en
+   lugar de espacios (Notificación oficial → notificacion-oficial).
+   El emisor, de 50 caracteres como máximo. Los de revisar-a-mano
+   conservan su nombre original, limpiado igual.
+   Si ya existe un archivo con ese nombre, añadir -2, -3...
 5. Mostrar una línea por documento: número, nombre original y tipo.
 
 Al terminar, guardar indice.xlsx con una fila por documento y estas
@@ -63,8 +68,8 @@ En nuestras pruebas, el modelo grande en un portátil reciente tardó un minuto 
 
 Cuando termine, abre la carpeta `ordenado/` y después `indice.xlsx`. Comprueba:
 
-- ¿Hay una carpeta por tipo y los nombres se entienden?
-- ¿Los dos escaneos están en `Revisar a mano`?
+- ¿Hay una carpeta por tipo y los nombres se entienden? ¿Alguno tiene un espacio, un acento o un punto de más?
+- ¿Los dos escaneos están en `revisar-a-mano`?
 - ¿Cuántos PDF hay en total entre todas las carpetas? Tienen que ser 40, ni uno menos.
 - En el Excel, ¿se abre la copia al pulsar el enlace?
 - Filtra la columna *tipo* por «Factura» y lee los resúmenes. ¿Cuadran con lo que esperarías?
@@ -73,7 +78,7 @@ Seguramente verás algún documento en la carpeta equivocada. No lo arregles tod
 
 ## Cuando algo no está bien
 
-**Faltan documentos.** Si hay menos de 40 copias, es probable que dos documentos hayan recibido el mismo nombre y uno haya pisado al otro. Por eso la petición pide añadir (2), (3)... Cuéntaselo a la IA:
+**Faltan documentos.** Si hay menos de 40 copias, es probable que dos documentos hayan recibido el mismo nombre y uno haya pisado al otro. Por eso la petición pide añadir -2, -3... Cuéntaselo a la IA:
 
 ```text
 En la carpeta ordenado/ hay 38 PDF y en cajon/ hay 40.
