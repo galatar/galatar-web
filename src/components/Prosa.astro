@@ -6,6 +6,44 @@
   <slot />
 </article>
 
+<script>
+  // Botón «Copiar» en cada fragmento de código. Sin JavaScript no sale y el código se lee igual.
+  for (const pre of document.querySelectorAll<HTMLPreElement>('.prosa pre')) {
+    // El envoltorio mantiene el botón quieto aunque el código se desplace a lo ancho.
+    const marco = document.createElement('div');
+    marco.className = 'codigo';
+    pre.replaceWith(marco);
+
+    const boton = document.createElement('button');
+    boton.type = 'button';
+    boton.className = 'codigo__copiar';
+    boton.textContent = 'Copiar';
+
+    const aviso = document.createElement('span');
+    aviso.className = 'sr-only';
+    aviso.setAttribute('role', 'status');
+
+    let espera: number | undefined;
+    boton.addEventListener('click', async () => {
+      let mensaje = 'Copiado';
+      try {
+        // Sin el salto final: al pegar en la terminal ejecutaría la orden sin dejar revisarla.
+        await navigator.clipboard.writeText((pre.textContent ?? '').replace(/\n+$/, ''));
+      } catch {
+        mensaje = 'No se pudo copiar';
+      }
+      boton.textContent = aviso.textContent = mensaje;
+      window.clearTimeout(espera);
+      espera = window.setTimeout(() => {
+        boton.textContent = 'Copiar';
+        aviso.textContent = '';
+      }, 2000);
+    });
+
+    marco.append(pre, boton, aviso);
+  }
+</script>
+
 <style>
   .prosa :global(h2) {
     font-size: 1.55rem;
@@ -59,6 +97,37 @@
     margin: 2rem auto;
     border-radius: var(--radio);
     border: 1px solid var(--linea);
+  }
+
+  .prosa :global(.codigo) {
+    position: relative;
+    margin: 0 0 1.5em;
+  }
+
+  /* El hueco de arriba es para el botón: así nunca tapa el código. */
+  .prosa :global(.codigo pre) {
+    margin: 0;
+    padding-top: 2.75rem;
+  }
+
+  .prosa :global(.codigo__copiar) {
+    color-scheme: dark;
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    padding: 0.25rem 0.7rem;
+    font-family: var(--f-texto);
+    font-size: 0.8rem;
+    color: var(--texto-2);
+    background: var(--noche-3);
+    border: 1px solid var(--linea);
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  .prosa :global(.codigo__copiar:hover) {
+    color: var(--texto);
+    border-color: var(--linea-fuerte);
   }
 
   .prosa :global(table) {
