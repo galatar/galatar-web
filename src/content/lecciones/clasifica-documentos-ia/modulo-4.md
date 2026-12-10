@@ -24,7 +24,7 @@ Abre una conversación nueva. Si usas un chat, pega tu `probar_ia.py`; si usas u
 Este es mi probar_ia.py, que funciona bien con un documento:
 [adjunta el fichero a la petición]
 
-A partir de él quiero un programa clasificar.py que haga esto
+A partir de él quiero un programa clasificar-pdf.py que haga esto
 con todos los PDF de la carpeta cajon/, en orden alfabético:
 
 1. Sacar el texto. Si tiene menos de 30 caracteres, no preguntar
@@ -59,7 +59,7 @@ Código sencillo y comentado. Dame el código completo.
 Ejecútalo y mira cómo avanza:
 
 ```bash
-python clasificar.py
+python clasificar-pdf.py
 ```
 
 En nuestras pruebas, el modelo grande en un portátil reciente tardó un minuto y medio con los 40 documentos. En un ordenador más modesto tardará más. Es buen momento para ir a por un café: el ordenador está leyendo cuarenta documentos por ti.
@@ -88,4 +88,4 @@ para que nunca se sobrescriba un archivo y dame el código completo.
 
 **El emisor sale escrito de varias formas.** «TecnoRed Soluciones S.L.» y «TECNORED SOLUCIONES S.L.» son la misma empresa. Es un fallo pequeño y puedes vivir con él, pero si te molesta, pide al programa que escriba el emisor con mayúscula solo al principio de cada palabra.
 
-> **Guarda la versión buena.** Cuando el programa funcione, copia `clasificar.py` en una carpeta `versiones/` con el nombre `clasificar-v1.py`, como en los talleres anteriores.
+> **Guarda la versión buena.** Cuando el programa funcione, copia `clasificar-pdf.py` en una carpeta `versiones/` con el nombre `clasificar-pdf-v1.py`, como en los talleres anteriores.
