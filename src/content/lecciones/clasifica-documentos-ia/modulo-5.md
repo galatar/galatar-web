@@ -45,7 +45,7 @@ Tus resultados pueden ser algo distintos, sobre todo con el modelo pequeño. Bus
 Añade a las instrucciones una definición corta de los tipos que se confunden. Pide el cambio así, adaptando las definiciones a los fallos que hayas visto tú:
 
 ```text
-Este es mi clasificar.py actual:
+Este es mi clasificar-pdf.py actual:
 [pega el programa]
 
 La IA confunde cartas con notificaciones oficiales. Añade a las
@@ -59,7 +59,7 @@ de la lista de tipos:
 No cambies nada más. Dame el código completo.
 ```
 
-Vuelve a ejecutar `clasificar.py` y después `comparar.py`. En nuestra prueba, con esas dos definiciones pasamos de 35 a **38 aciertos de 40**, y los dos que faltaban eran los escaneos. Con todos los documentos que tenían texto, la IA acertó el tipo.
+Vuelve a ejecutar `clasificar-pdf.py` y después `comparar.py`. En nuestra prueba, con esas dos definiciones pasamos de 35 a **38 aciertos de 40**, y los dos que faltaban eran los escaneos. Con todos los documentos que tenían texto, la IA acertó el tipo.
 
 Ese es el ciclo que vas a repetir siempre: **medir, leer los fallos, aclarar las instrucciones y volver a medir**. Cambia una cosa cada vez, como en los talleres anteriores, para saber qué ha funcionado.
 
@@ -73,7 +73,7 @@ Tus papeles no son los de Academia Horizonte, así que antes de usar el programa
 
 Después, el uso diario:
 
-- **Copia tus PDF en `cajon/`** y ejecuta `clasificar.py`. Los originales no se tocan.
+- **Copia tus PDF en `cajon/`** y ejecuta `clasificar-pdf.py`. Los originales no se tocan.
 - **Revisa siempre `revisar-a-mano`.** Ahí estarán los escaneos y lo que la IA no supo clasificar.
 - **Abre cinco documentos al azar** de las otras carpetas y comprueba que están bien colocados.
 - **Tus datos se quedan en casa.** El modelo funciona en tu ordenador, así que puedes usar documentos reales. El índice en Excel, eso sí, contiene esos datos: guárdalo con el mismo cuidado que los PDF.
