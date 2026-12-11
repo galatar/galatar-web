@@ -25,5 +25,5 @@ recursos:
     archivo: clasifica-documentos-ia/peticiones-para-la-ia.pdf
 referencia:
   - titulo: Solución de referencia
-    detalle: clasificar.py y comparar.py, probados con qwen3.5
+    detalle: clasificar-pdf.py y comparar.py, probados con qwen3.5
     archivo: clasifica-documentos-ia/solucion-de-referencia.zip

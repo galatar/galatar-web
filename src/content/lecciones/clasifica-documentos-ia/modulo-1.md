@@ -53,7 +53,7 @@ clasifica-ia/
 │   ├── contrato/
 │   ├── ...
 │   └── revisar-a-mano/
-├── clasificar.py     ← el programa
+├── clasificar-pdf.py ← el programa
 └── indice.xlsx       ← una fila por documento, con enlace a su copia
 ```
 
