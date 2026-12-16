@@ -286,3 +286,11 @@ Si tienes algún proyecto que solo existe en tu disco, empieza por ese. La prime
 Si usas un agente de IA como Claude, Codex o Antigravity ellos pueden hacer casi todo esto por ti con una pequeña configuración inicial que ellos mismos te pedirán. Solo tienes que pedirlo en lenguaje natural y quizás tengas que instalar algún plugin, skill o MCP. En cualquier caso siempre viene bien saber cómo funciona todo esto por debajo.
 
 Espero que te haya sido útil. Usar Git con GitHub o GitLab es como saltar con red: si algo falla, no te vas a partir la cabeza.
+
+## Próximamente: trae a tu ordenador un proyecto que está en GitHub
+
+Ahora tu proyecto vive en dos sitios, tu ordenador y GitHub. Falta el camino de vuelta.
+
+En la tercera parte de la serie harás el recorrido contrario, paso a paso: partirás de un repositorio que ya está en GitHub, tuyo o de otra persona, y lo tendrás funcionando en tu ordenador. Es lo que necesitas cuando estrenas equipo, cuando quieres seguir trabajando desde otro ordenador o cuando alguien te invita a su proyecto.
+
+Verás cómo descargarlo con `git clone`, cómo instalar lo que el proyecto necesita para arrancar, qué hacer con los archivos que se quedaron fuera por el `.gitignore` (como el `.env` con las claves) y cómo mantenerlo al día con `git pull`. Igual que aquí, con instrucciones para Windows, Mac y Linux.
