@@ -26,6 +26,27 @@ Los pasos sirven para Windows, Mac y Linux.
 
 > **Si usas Windows:** instala [Git para Windows](https://git-scm.com/downloads/win) y escribe los comandos en **Git Bash**, la terminal que viene incluida. Varios de los que verás aquí fallan en PowerShell y en el Símbolo del sistema. Para pegar en Git Bash usa el botón derecho o `Shift + Insert`.
 
+Este es el recorrido completo. Los cinco primeros pasos ocurren en tu ordenador y nada sale de él hasta el sexto:
+
+```mermaid
+flowchart LR
+    subgraph local["En tu ordenador"]
+        direction TB
+        P1["1. Mira qué hay<br/>ls -a"] --> P2["2. Crea el .gitignore"]
+        P2 --> P3["3. Inicia el repositorio<br/>git init"]
+        P3 --> P4["4. Prepara y revisa<br/>git add · git status"]
+        P4 --> P5["5. Primera versión<br/>git commit"]
+        P4 -.->|"si se cuela algo"| P2
+    end
+    subgraph nube["En GitHub"]
+        direction TB
+        P6["6. Crea el repositorio y sube<br/>gh repo create"] --> P7["7. Comprueba el resultado"]
+    end
+    local --> nube
+    class P2 acento
+    class P6 granate
+```
+
 ## Antes de empezar
 
 Necesitas una cuenta en [GitHub](https://github.com) y dos programas: `git`, que guarda el historial de tu proyecto, y `gh`, la herramienta de GitHub para la terminal. Comprueba si los tienes:
