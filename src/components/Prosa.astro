@@ -7,8 +7,34 @@
 </article>
 
 <script>
+  // Diagramas: los bloques ```mermaid llegan como código y aquí se dibujan. La librería solo se
+  // descarga en las páginas que tienen alguno. Sin JavaScript, o si falla, se queda el texto.
+  const diagramas = [...document.querySelectorAll<HTMLElement>('.prosa pre > code.language-mermaid')];
+  if (diagramas.length) {
+    import('mermaid').then(async ({ default: mermaid }) => {
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: 'base',
+        // Los colores los pone el CSS de abajo con los tokens del tema: así cambian con él.
+        themeVariables: { fontFamily: getComputedStyle(document.body).fontFamily, fontSize: '15px' },
+      });
+      for (const [i, code] of diagramas.entries()) {
+        try {
+          const { svg } = await mermaid.render(`diagrama-${i}`, code.textContent ?? '');
+          const figura = document.createElement('figure');
+          figura.className = 'diagrama';
+          figura.innerHTML = svg;
+          code.parentElement!.replaceWith(figura);
+        } catch (error) {
+          console.error('No se pudo dibujar el diagrama', error);
+        }
+      }
+    });
+  }
+
   // Botón «Copiar» en cada fragmento de código. Sin JavaScript no sale y el código se lee igual.
   for (const pre of document.querySelectorAll<HTMLPreElement>('.prosa pre')) {
+    if (pre.querySelector('code.language-mermaid')) continue;
     // El envoltorio mantiene el botón quieto aunque el código se desplace a lo ancho.
     const marco = document.createElement('div');
     marco.className = 'codigo';
@@ -128,6 +154,81 @@
   .prosa :global(.codigo__copiar:hover) {
     color: var(--texto);
     border-color: var(--linea-fuerte);
+  }
+
+  /* Diagramas Mermaid. Mermaid lee sus colores de estas variables, así que siguen al tema.
+     En los diagramas, `class NODO acento` o `class NODO granate` resalta una caja;
+     en un gitGraph, la rama principal sale en oro y la segunda en granate. */
+  .prosa :global(.diagrama) {
+    --mermaid-primaryColor: var(--noche-3);
+    --mermaid-mainBkg: var(--noche-3);
+    --mermaid-nodeBorder: var(--linea-fuerte);
+    --mermaid-nodeTextColor: var(--texto);
+    --mermaid-textColor: var(--texto);
+    --mermaid-lineColor: var(--texto-3);
+    --mermaid-background: var(--noche);
+    --mermaid-edgeLabelBackground: var(--noche-2);
+    --mermaid-flowchartEdgeLabelColor: var(--texto-2);
+    --mermaid-clusterBkg: transparent;
+    --mermaid-clusterBorder: var(--linea-fuerte);
+    --mermaid-titleColor: var(--texto-3);
+    --mermaid-commitLabelColor: var(--texto-2);
+    --mermaid-commitLabelBackground: transparent;
+    --rama-0: var(--boton);
+    --rama-1: light-dark(#a01a42, #d23c6a);
+    margin: 2rem 0;
+    padding: 1.25rem;
+    border: 1px solid var(--linea);
+    border-radius: var(--radio);
+    background: var(--tarjeta-2);
+    overflow-x: auto;
+  }
+
+  .prosa :global(.diagrama svg) {
+    display: block;
+    margin: 0 auto;
+    height: auto;
+  }
+
+  .prosa :global(.diagrama .node.acento rect) {
+    fill: light-dark(rgba(240, 177, 63, 0.2), rgba(240, 177, 63, 0.14));
+    stroke: var(--oro);
+  }
+
+  .prosa :global(.diagrama .node.granate rect) {
+    fill: light-dark(rgba(160, 26, 66, 0.1), rgba(160, 26, 66, 0.28));
+    stroke: var(--rama-1);
+  }
+
+  .prosa :global(.diagrama :is(.commit0, .branchLabelBkg.label0)) {
+    fill: var(--rama-0);
+    stroke: var(--rama-0);
+  }
+
+  .prosa :global(.diagrama :is(.commit1, .branchLabelBkg.label1)) {
+    fill: var(--rama-1);
+    stroke: var(--rama-1);
+  }
+
+  .prosa :global(.diagrama .arrow0) {
+    stroke: var(--rama-0);
+  }
+
+  .prosa :global(.diagrama .arrow1) {
+    stroke: var(--rama-1);
+  }
+
+  .prosa :global(.diagrama .branch-label0) {
+    fill: var(--boton-texto);
+  }
+
+  .prosa :global(.diagrama .branch-label1) {
+    fill: #fff;
+  }
+
+  .prosa :global(.diagrama .commit.commit-merge) {
+    fill: var(--noche-3);
+    stroke: var(--noche-3);
   }
 
   .prosa :global(table) {

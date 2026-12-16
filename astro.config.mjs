@@ -29,6 +29,8 @@ export default defineConfig({
   integrations: [mdx(), sitemap()],
   vite: { plugins: [buscadorEnDesarrollo] },
   markdown: {
+    // Los bloques ```mermaid salen sin colorear para que Prosa.astro los convierta en diagramas.
+    syntaxHighlight: { type: 'shiki', excludeLangs: ['mermaid', 'math'] },
     shikiConfig: { theme: 'github-dark-dimmed' },
   },
 });

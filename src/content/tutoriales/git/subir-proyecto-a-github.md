@@ -9,7 +9,7 @@ tags:
   - git
   - github
 serie: git
-orden: 1
+orden: 2
 minutos: 25
 nivel: Principiante
 ---
