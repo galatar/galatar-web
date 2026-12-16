@@ -5,3 +5,7 @@ descripcion: >-
   Guarda el historial de tus proyectos y ten una copia fuera de tu ordenador.
 portada: ../../assets/series/portadas/git.jpg
 portadaAlt: Galabot envía una caja de luz hacia una nube, junto a un árbol de ramas luminosas al atardecer
+proximamente:
+  - titulo: Trae a tu ordenador un proyecto que está en GitHub
+    resumen: >-
+      Descarga un repositorio con git clone, déjalo funcionando en tu equipo y mantenlo al día con git pull.

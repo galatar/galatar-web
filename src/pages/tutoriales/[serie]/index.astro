@@ -65,6 +65,22 @@ const { serie, tutoriales, todas } = Astro.props as Bloque & { todas: Bloque['se
           </li>
         ))
       }
+      {
+        (serie.data.proximamente ?? []).map((t, i) => (
+          <li>
+            <div class="tarjeta lista__tarjeta lista__tarjeta--apagada">
+              <span class="lista__n" aria-hidden="true">
+                {tutoriales.length + i + 1}
+              </span>
+              <span class="lista__texto">
+                <span class="lista__estado">Próximamente</span>
+                <span class="lista__titulo">{t.titulo}</span>
+                <span class="lista__resumen">{t.resumen}</span>
+              </span>
+            </div>
+          </li>
+        ))
+      }
     </ol>
   </section>
 </Base>
@@ -172,6 +188,32 @@ const { serie, tutoriales, todas } = Astro.props as Bloque & { todas: Bloque['se
     border-color: var(--linea-fuerte);
     color: var(--texto);
     transform: translateY(-2px);
+  }
+
+  .lista__tarjeta--apagada {
+    opacity: 0.72;
+  }
+
+  .lista__tarjeta--apagada:hover {
+    border-color: var(--linea);
+    transform: none;
+  }
+
+  .lista__tarjeta--apagada .lista__n {
+    border-style: dashed;
+    color: var(--texto-3);
+  }
+
+  .lista__tarjeta--apagada .lista__titulo {
+    color: var(--texto-2);
+  }
+
+  .lista__estado {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--texto-3);
   }
 
   .lista__n {

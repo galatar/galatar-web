@@ -65,6 +65,8 @@ const series = defineCollection({
       // Ilustración 16:9 de la tarjeta y la página de la serie. Sin ella sale una portada provisional.
       portada: image().optional(),
       portadaAlt: z.string().optional(),
+      // Tutoriales anunciados que aún no existen: salen apagados al final de la lista de la serie.
+      proximamente: z.array(z.object({ titulo: z.string(), resumen: z.string() })).optional(),
     }),
 });
 
