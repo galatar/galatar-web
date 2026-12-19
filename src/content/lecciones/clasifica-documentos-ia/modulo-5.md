@@ -8,7 +8,7 @@ minutos: 20
 
 ## No te fíes a ciegas: mide
 
-«Parece que funciona» no basta cuando el programa va a ordenar papeles de verdad. Necesitas un número: de cada cien documentos, ¿cuántos clasifica bien?
+«Parece que funciona» no basta cuando el programa va a ordenar ficheros importantes. Necesitas un número: de cada cien documentos, ¿cuántos clasifica bien?
 
 Para eso sirve `respuestas.xlsx`, que viene con el cajón de prueba. Tiene en la primera columna el nombre de cada archivo y en la segunda su tipo correcto. Pide a tu IA un programa que compare las dos hojas:
 
@@ -31,12 +31,12 @@ Ejecuta `python comparar.py` y apunta el resultado.
 
 ## Lee los fallos
 
-El número importa menos que **por qué** falla. Cuando probamos el taller con `qwen3.5:9b`, el primer resultado fue de 35 aciertos de 40, y los fallos eran de dos clases:
+El número importa menos que el porqué. Cuando probamos el taller con `qwen3.5:9b`, el primer resultado fue de 35 aciertos de 40, y los fallos eran de dos clases:
 
 - **Los dos escaneos**, que el programa mandó a `revisar-a-mano`. No es un error: es justo lo que le pedimos.
 - **Tres cartas clasificadas como «Notificación oficial».** Una empresa de mensajería que avisa de una subida de tarifas, la comunidad de vecinos que convoca una junta... Para la IA, todo aviso sonaba a notificación.
 
-El segundo fallo tiene arreglo, y no está en el programa sino en las instrucciones. Nunca le dijimos a la IA qué diferencia hay entre una notificación oficial y una carta. Un compañero nuevo en la oficina habría dudado igual.
+El segundo fallo tiene arreglo, y no está en el programa sino en las instrucciones. Nunca le dijimos a la IA qué diferencia hay entre una notificación oficial y una carta. Alguien nuevo en la oficina habría dudado igual.
 
 Tus resultados pueden ser algo distintos, sobre todo con el modelo pequeño. Busca el patrón: ¿qué tipos confunde entre sí?
 
@@ -61,9 +61,9 @@ No cambies nada más. Dame el código completo.
 
 Vuelve a ejecutar `clasificar-pdf.py` y después `comparar.py`. En nuestra prueba, con esas dos definiciones pasamos de 35 a **38 aciertos de 40**, y los dos que faltaban eran los escaneos. Con todos los documentos que tenían texto, la IA acertó el tipo.
 
-Ese es el ciclo que vas a repetir siempre: **medir, leer los fallos, aclarar las instrucciones y volver a medir**. Cambia una cosa cada vez, como en los talleres anteriores, para saber qué ha funcionado.
+Ese es el ciclo que debes repetir siempre: **medir, leer los fallos, aclarar las instrucciones y volver a medir**. Cambia una cosa cada vez, como en los talleres anteriores, para saber qué ha funcionado.
 
-## Usarlo con tus documentos
+## Úsalo con tus documentos
 
 Tus papeles no son los de Academia Horizonte, así que antes de usar el programa de verdad haz tres cambios:
 
@@ -73,8 +73,8 @@ Tus papeles no son los de Academia Horizonte, así que antes de usar el programa
 
 Después, el uso diario:
 
-- **Copia tus PDF en `cajon/`** y ejecuta `clasificar-pdf.py`. Los originales no se tocan.
-- **Revisa siempre `revisar-a-mano`.** Ahí estarán los escaneos y lo que la IA no supo clasificar.
+- **Copia tus PDF en `cajon/`** (o en la carpeta donde sueles guardar los documentos entrantes, espero que no sea el "escritorio" y ejecuta `clasificar-pdf.py`. Los originales no se modifican.
+- **Revisa siempre la subcarpeta `revisar-a-mano`.** Ahí estarán los escaneos y lo que la IA no ha sabido clasificar.
 - **Abre cinco documentos al azar** de las otras carpetas y comprueba que están bien colocados.
 - **Tus datos se quedan en casa.** El modelo funciona en tu ordenador, así que puedes usar documentos reales. El índice en Excel, eso sí, contiene esos datos: guárdalo con el mismo cuidado que los PDF.
 

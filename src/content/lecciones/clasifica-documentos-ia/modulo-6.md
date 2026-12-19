@@ -2,7 +2,7 @@
 taller: clasifica-documentos-ia
 modulo: 6
 titulo: Entiende el código y adáptalo a tu caso
-resumen: Recorres el programa pieza a pieza para saber qué hace cada parte y cuál tocar cuando quieras otros tipos, otros datos u otros documentos.
+resumen: Recorres el programa elemento a elemento para saber qué hace cada parte y cuál modificar cuando quieras otros tipos, otros datos u otros documentos.
 minutos: 20
 ---
 
@@ -10,11 +10,12 @@ minutos: 20
 
 No necesitas escribir Python para usar este programa, pero sí saber **dónde está cada cosa**. Así, cuando quieras cambiar algo, le pedirás a tu IA el cambio justo en el sitio justo, y sabrás comprobar que no ha tocado nada más.
 
-Seguimos el `clasificar-pdf.py` de la solución de referencia, que tienes en los recursos del taller. El tuyo tendrá las mismas piezas, aunque tu IA quizá les haya puesto otros nombres. Los fragmentos de código de este módulo están abreviados para que se lean mejor. Si te pierdes, pídele a tu IA: «Explícame qué hace cada función de este programa en una frase».
+Seguimos el `clasificar-pdf.py` de la solución de referencia, que tienes en los recursos del taller. El tuyo tendrá los mismos elementos, aunque tu IA quizá les haya puesto otros nombres. Los fragmentos de código de este módulo están abreviados para que se lean mejor. Si te pierdes, pídele a tu IA: «Explícame qué hace cada función de este programa en una frase».
 
 ## El mapa del programa
 
-| Pieza | Qué hace | Cuándo la tocas |
+| Elemento | Qué hace | Cuándo lo modificas |
+
 |---|---|---|
 | Configuración (arriba del todo) | Modelo, carpetas, lista de tipos e instrucciones | Casi siempre: aquí está el 90 % de la adaptación |
 | `leer_texto` | Saca el texto de un PDF | Si tus documentos no son PDF o son escaneos |
@@ -23,7 +24,7 @@ Seguimos el `clasificar-pdf.py` de la solución de referencia, que tienes en los
 | `nombre_limpio` y `copiar_sin_pisar` | Inventan el nombre nuevo y copian sin pisar | Si quieres otro nombre u otras carpetas |
 | `main` | El bucle que lo une todo y escribe el Excel | Si cambias el recorrido o las columnas |
 
-Los dos programas del módulo 3, `leer.py` y `probar_ia.py`, son las dos primeras piezas sueltas. `clasificar-pdf.py` las junta y añade el resto.
+Los dos programas del módulo 3, `leer.py` y `probar_ia.py`, son los dos primeros elementos sueltos. `clasificar-pdf.py` los junta y añade el resto.
 
 ## La configuración: lo que más vas a cambiar
 
@@ -87,7 +88,7 @@ if ficha.get("tipo") not in TIPOS:
     ficha["tipo"] = REVISAR
 ```
 
-Aquí Python no se fía: si la fecha no existe (un 31 de febrero), la deja vacía; si el tipo no está en la lista, manda el documento a revisar. Es la pieza que más crece cuando pides datos nuevos, porque **todo lo que diga la IA y se pueda comprobar con una regla, compruébalo con Python**:
+Aquí Python no se fía: si la fecha no existe (un 31 de febrero), la deja vacía; si el tipo no está en la lista, manda el documento a revisar. Es el elemento que más crece cuando pides datos nuevos, porque **todo lo que diga la IA y se pueda comprobar con una regla, es mejor comprobarlo con Python**:
 
 - Un importe tiene que ser un número.
 - Una base más su IVA tiene que dar el total.
@@ -111,7 +112,7 @@ Qué puedes cambiar:
 
 ## El bucle y el Excel
 
-`main` recorre `CAJON.glob("*.pdf")`, es decir, los PDF que estén directamente en el cajón, y para cada uno llama a las piezas anteriores en orden. Al final escribe `indice.xlsx` con una fila por documento.
+`main` recorre `CAJON.glob("*.pdf")`, es decir, los PDF que estén directamente en el cajón, y para cada uno llama a los elementos anteriores en orden. Al final escribe `indice.xlsx` con una fila por documento.
 
 - **Subcarpetas.** Si tu cajón tiene carpetas dentro, cambia `glob` por `rglob` y entrará en todas.
 - **Mayúsculas.** En Mac y Linux, `*.pdf` no encuentra `FACTURA.PDF`. Si tus escáneres guardan en mayúsculas, pide que acepte las dos.
@@ -130,7 +131,7 @@ Solo compara el tipo. Si añades datos nuevos y quieres medirlos, pide que compa
 
 ## Añadir un dato nuevo, de principio a fin
 
-Supón que quieres el **importe** de cada factura. Fíjate en cuántas piezas toca un cambio tan pequeño:
+Supón que quieres el **importe** de cada factura. Fíjate cuantos elementos toca un cambio tan pequeño:
 
 1. **`ESQUEMA`**: un campo nuevo, `importe`, de tipo número.
 2. **`INSTRUCCIONES`**: una línea que diga qué es: «importe: el total a pagar en euros, o 0 si el documento no tiene importe».
