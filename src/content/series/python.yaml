@@ -1,0 +1,17 @@
+orden: 5
+titulo: Empezar con Python
+etiqueta: Lo básico para los talleres
+descripcion: >-
+  Lo que necesitas tener en tu ordenador antes de automatizar nada: Python instalado, una
+  terminal que sepas abrir y la forma de ejecutar los programas que te dé una IA o que
+  descargues de un taller. Sin saber programar.
+proximamente:
+  - titulo: "Abraza el lado oscuro: aprende a amar la terminal"
+    resumen: >-
+      Cuando veas lo sencillo que es usar la terminal, lo bien que se lleva con la IA y la
+      sensación de control que obtienes, no solo perderás el miedo a usarla, estarás deseando
+      hacerlo.
+  - titulo: Cómo ejecutar un programa de Python que no has escrito tú
+    resumen: >-
+      Dónde guardar el archivo, cómo abrir la terminal en esa carpeta y qué hacer cuando le das
+      a ejecutar y no pasa nada.
