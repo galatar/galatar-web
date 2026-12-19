@@ -10,8 +10,6 @@ minutos: 15
 
 Ollama es un programa gratuito que descarga modelos de IA y los hace funcionar en tu ordenador. Entra en [ollama.com](https://ollama.com), pulsa *Download*, elige tu sistema (Windows, macOS o Linux) e instálalo como cualquier otro programa.
 
-Si lo necesitas, tienes un tutorial más completo en https://juananruiz.com/posts/instalar-ollama-ia-local
-
 Al terminar, abre una terminal y escribe:
 
 ```bash
@@ -82,5 +80,4 @@ pip install pypdf openpyxl ollama
 - `openpyxl` escribe el índice en Excel.
 - `ollama` permite que tu programa hable con el modelo, igual que acabas de hacer tú desde la terminal.
 
-Si el comando falla, pega el error en tu chat de IA. La instalación de IA la hemos 
-visto ya en el módulo de un taller más básico: https://galatar.com/talleres/clasifica-documentos-ia/modulo-2/
+Si el comando falla, pega el error en tu chat de IA. Si la terminal no encuentra `pip` ni Python, sigue antes el tutorial [Cómo instalar Python en Windows y Mac sin sufrir](/tutoriales/python/instalar-python/).

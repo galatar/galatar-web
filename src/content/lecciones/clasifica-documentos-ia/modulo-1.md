@@ -36,7 +36,7 @@ A cambio, el modelo es más pequeño que el de un chat de pago y va más despaci
 ## Lo que necesitas
 
 - Haber hecho el taller [con un chat](/talleres/certificados-pdf-chat/) o el taller [con un agente](/talleres/certificados-pdf-agente/), o saber ya pedir un programa a una IA, ejecutarlo y contarle los errores.
-- Python instalado.
+- Python instalado. Si aún no lo tienes, sigue el tutorial [Cómo instalar Python en Windows y Mac sin sufrir](/tutoriales/python/instalar-python/).
 - Un ordenador con **8 GB de memoria** o más. Con 16 GB irás más cómodo.
 
 Los programas los escribirá tu chat o tu agente de IA, como en los talleres anteriores. Las peticiones de cada módulo valen para los dos.

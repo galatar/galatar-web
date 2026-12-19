@@ -57,7 +57,7 @@ Antes de cada comando, explícame qué hace.
 
 Ahora verás la diferencia con un chat: el agente **ejecuta** los comandos y lee el resultado. Tú solo tienes que leer lo que propone y aprobarlo.
 
-Hay una excepción. Instalar Python en el sistema a veces pide tu contraseña o abre un instalador. Esa parte la harás tú, siguiendo sus indicaciones, y luego le dirás que ya está.
+Hay una excepción. Instalar Python en el sistema a veces pide tu contraseña o abre un instalador. Esa parte la harás tú, siguiendo sus indicaciones o el tutorial [Cómo instalar Python en Windows y Mac sin sufrir](/tutoriales/python/instalar-python/), y luego le dirás que ya está.
 
 > **¿Qué es un entorno virtual?** Es una caja dentro de tu carpeta donde se instalan las librerías de este proyecto sin tocar el resto del ordenador. Si un día borras la carpeta, todo desaparece con ella. Pídele al agente que te lo explique con más detalle si te interesa.
 

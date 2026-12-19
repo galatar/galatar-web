@@ -32,6 +32,8 @@ Fíjate en la frase **«dame solo el primer paso y espera»**. Sin ella, el chat
 
 Ve contándole qué ves en cada paso. Si aparece un mensaje en inglés que no entiendes, cópialo entero y pégalo. No hace falta que lo entiendas tú.
 
+> **¿Prefieres una guía escrita?** En el tutorial [Cómo instalar Python en Windows y Mac sin sufrir](/tutoriales/python/instalar-python/) tienes los pasos, lo que verás en pantalla y los errores más frecuentes. Te sirve también para comprobar lo que te diga el chat.
+
 ## Paso 3. Abre la terminal en tu carpeta
 
 El chat te habrá enseñado a abrir la terminal. Ahora necesitas que esté **dentro** de tu carpeta, porque ahí buscará los archivos. Pídeselo así:

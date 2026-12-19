@@ -14,7 +14,7 @@ Abre una terminal (en Windows, *PowerShell*; en macOS, *Terminal*) y escribe:
 python3 --version
 ```
 
-Si ves algo como `Python 3.12.4`, todo bien. Si en Windows no funciona, prueba con `python --version`. Si tampoco, instala Python desde [python.org](https://www.python.org/downloads/) y marca la casilla **Add Python to PATH**.
+Si ves algo como `Python 3.12.4`, todo bien. Si en Windows no funciona, prueba con `python --version`. Si tampoco, sigue el tutorial [Cómo instalar Python en Windows y Mac sin sufrir](/tutoriales/python/instalar-python/) y vuelve aquí cuando `python --version` (o `python3 --version` en Mac) te conteste.
 
 ## Paso 2. Instala las dos librerías
 
