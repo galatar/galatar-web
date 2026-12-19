@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import Prosa from '../components/Prosa.astro';
+
+// Fecha de la última revisión del texto: cámbiala cada vez que lo toques.
+const revisada = '18 de diciembre de 2026';
+---
+
+<Base
+  titulo="Política de privacidad"
+  descripcion="Qué datos recoge Galatar, para qué los usa y cómo pedir que los borremos."
+>
+  <div class="contenedor privacidad">
+    <Prosa>
+      <h1>Política de privacidad</h1>
+      <p><em>Última revisión: {revisada}.</em></p>
+
+      <h2>Quién es el responsable</h2>
+      <p>
+        Galatar. Para cualquier cosa sobre tus datos, escribe a <a href="mailto:hola@galatar.com">hola@galatar.com</a>.
+      </p>
+
+      <h2>Si te suscribes a la lista de correo</h2>
+      <ul>
+        <li><strong>Qué datos:</strong> tu dirección de correo y los datos técnicos del alta (fecha, hora y dirección IP), que sirven para demostrar que diste tu permiso.</li>
+        <li><strong>Para qué:</strong> avisarte cuando haya un taller, un tutorial o un recurso nuevo en Galatar. Nada más.</li>
+        <li><strong>Con qué permiso:</strong> el tuyo, al marcar la casilla y confirmar el alta en el correo que te enviamos (artículo 6.1.a del Reglamento General de Protección de Datos).</li>
+        <li><strong>Cuánto tiempo:</strong> hasta que te des de baja. Cada correo lleva un enlace para hacerlo con un clic.</li>
+        <li><strong>Quién más los ve:</strong> MailerLite (UAB MailerLite, Lituania), el servicio con el que enviamos los correos. Trata los datos por cuenta de Galatar y dentro de la Unión Europea. No vendemos ni cedemos tu correo a nadie.</li>
+      </ul>
+
+      <h2>Si solo visitas la web</h2>
+      <ul>
+        <li><strong>Sin cookies.</strong> La web no usa cookies de seguimiento ni de publicidad.</li>
+        <li><strong>Estadísticas de visitas:</strong> usamos Cloudflare Web Analytics y Vercel Web Analytics, que cuentan visitas sin cookies y sin identificarte.</li>
+        <li><strong>Alojamiento:</strong> la web está en Vercel. Como cualquier servidor, registra datos técnicos de cada visita (por ejemplo, la dirección IP) para funcionar y protegerse de ataques.</li>
+        <li><strong>Tipos de letra:</strong> se descargan de Google Fonts, así que tu navegador se conecta a los servidores de Google para pedirlos.</li>
+        <li><strong>Tu avance en los talleres</strong> se guarda solo en tu navegador. No nos llega a nosotros y lo borras al borrar los datos del sitio.</li>
+      </ul>
+
+      <h2>Tus derechos</h2>
+      <p>
+        Puedes pedir en cualquier momento ver, corregir o borrar tus datos, oponerte a que los usemos,
+        limitar su uso o llevártelos. Basta con escribir a <a href="mailto:hola@galatar.com">hola@galatar.com</a>. Si crees que no los tratamos bien,
+        puedes reclamar ante la <a href="https://www.aepd.es/">Agencia Española de Protección de Datos</a>.
+      </p>
+    </Prosa>
+  </div>
+</Base>
+
+<style>
+  .privacidad {
+    padding-block: 3rem 1rem;
+  }
+</style>

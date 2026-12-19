@@ -1,0 +1,193 @@
+---
+// Formulario de la lista de correo (MailerLite).
+//
+// Para conectarlo: en MailerLite, Formularios › Formularios incrustados › el formulario ›
+// código HTML. Copia el atributo `action` de su <form> (una URL de assets.mailerlite.com)
+// y pégalo en `accionMailerLite`. Vacío = sin conectar: en producción no se pinta nada y
+// en `npm run dev` sale con un aviso.
+//
+// La doble confirmación (el correo de «confirma tu suscripción») se activa en MailerLite,
+// no aquí.
+const accionMailerLite = 'https://assets.mailerlite.com/jsonp/2877773/forms/207289344437782352/subscribe';
+
+interface Props {
+  /** Versión corta para columnas laterales. */
+  compacto?: boolean;
+}
+
+const { compacto = false } = Astro.props;
+const conectado = accionMailerLite !== '';
+const mostrar = conectado || import.meta.env.DEV;
+---
+
+{
+  mostrar && (
+    <form
+      class:list={['suscripcion', { 'suscripcion--compacto': compacto }]}
+      action={accionMailerLite || undefined}
+      method="post"
+      data-suscripcion
+      data-pagefind-ignore
+    >
+      <h2 class="suscripcion__titulo">Te avisamos de lo nuevo</h2>
+      <p class="suscripcion__texto">
+        Un correo cuando salga un taller o un tutorial. Nada más, y te das de baja con un clic.
+      </p>
+      {!conectado && <p class="suscripcion__aviso">Sin conectar a MailerLite (solo se ve en desarrollo).</p>}
+
+      <div class="suscripcion__fila">
+        <label class="sr-only" for={compacto ? 'suscripcion-correo-lateral' : 'suscripcion-correo'}>
+          Tu correo electrónico
+        </label>
+        <input
+          id={compacto ? 'suscripcion-correo-lateral' : 'suscripcion-correo'}
+          class="suscripcion__correo"
+          type="email"
+          name="fields[email]"
+          autocomplete="email"
+          placeholder="tu@correo.com"
+          required
+        />
+        <button class="boton" type="submit">Suscribirme</button>
+      </div>
+
+      <label class="suscripcion__permiso">
+        <input type="checkbox" name="consentimiento" required />
+        <span>
+          Quiero recibir los correos de Galatar. He leído la <a href="/privacidad/">política de privacidad</a>.
+        </span>
+      </label>
+
+      <input type="hidden" name="ml-submit" value="1" />
+      <input type="hidden" name="anticsrf" value="true" />
+      <p class="suscripcion__estado" role="status" aria-live="polite" data-estado></p>
+    </form>
+  )
+}
+
+<script>
+  // MailerLite responde con JSON y permite leerlo desde cualquier dominio (CORS abierto,
+  // comprobado el 19-12-2026): {"success":true} o {"success":false,"errors":{...}}.
+  // Si va bien, MailerLite manda el correo de doble confirmación.
+  for (const form of document.querySelectorAll<HTMLFormElement>('form[data-suscripcion]')) {
+    const estado = form.querySelector<HTMLElement>('[data-estado]')!;
+    const boton = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+
+    form.addEventListener('submit', async (evento) => {
+      evento.preventDefault();
+      const accion = form.getAttribute('action');
+      if (!accion) {
+        estado.textContent = 'El formulario aún no está conectado a MailerLite.';
+        return;
+      }
+
+      boton.disabled = true;
+      estado.textContent = 'Enviando…';
+      try {
+        const respuesta = await fetch(accion, { method: 'POST', body: new FormData(form) });
+        const datos = await respuesta.json();
+        if (datos.success) {
+          form.reset();
+          estado.textContent =
+            'Casi está: te hemos enviado un correo. Pulsa el enlace que lleva para confirmar la suscripción.';
+        } else if (datos.errors?.fields?.email) {
+          estado.textContent = 'Revisa el correo: no parece una dirección válida.';
+        } else {
+          estado.textContent = 'No se ha podido completar el alta. Escríbenos a hola@galatar.com y te apuntamos.';
+        }
+      } catch {
+        estado.textContent = 'No se ha podido enviar. Prueba en un rato o escríbenos a hola@galatar.com.';
+      } finally {
+        boton.disabled = false;
+      }
+    });
+  }
+</script>
+
+<style>
+  .suscripcion {
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .suscripcion__titulo {
+    margin: 0;
+  }
+
+  .suscripcion__texto {
+    margin: 0;
+    color: var(--texto-2);
+    max-width: var(--ancho-texto);
+  }
+
+  .suscripcion__aviso {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--oro);
+  }
+
+  .suscripcion__fila {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    max-width: 32rem;
+  }
+
+  .suscripcion__correo {
+    flex: 1 1 14rem;
+    min-width: 0;
+    padding: 0.8rem 1.1rem;
+    border-radius: 999px;
+    border: 1px solid var(--linea-fuerte);
+    background: var(--noche-2);
+    color: var(--texto);
+    font: inherit;
+  }
+
+  .suscripcion__correo:focus-visible {
+    outline: 2px solid var(--oro);
+    outline-offset: 2px;
+  }
+
+  .suscripcion__permiso {
+    display: flex;
+    gap: 0.55rem;
+    align-items: flex-start;
+    font-size: 0.88rem;
+    color: var(--texto-2);
+    max-width: 32rem;
+  }
+
+  .suscripcion__permiso input {
+    margin-top: 0.2rem;
+    accent-color: var(--granate);
+    flex-shrink: 0;
+  }
+
+  .suscripcion__permiso a {
+    color: var(--oro-suave);
+  }
+
+  .suscripcion__estado {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--oro-suave);
+  }
+
+  .suscripcion__estado:empty {
+    display: none;
+  }
+
+  .suscripcion--compacto .suscripcion__titulo {
+    font-size: 1.05rem;
+  }
+
+  .suscripcion--compacto .suscripcion__texto {
+    font-size: 0.92rem;
+  }
+
+  .suscripcion--compacto .boton {
+    width: 100%;
+    justify-content: center;
+  }
+</style>

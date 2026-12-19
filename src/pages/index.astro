@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Estrella from '../components/Estrella.astro';
+import Suscripcion from '../components/Suscripcion.astro';
 import logo from '../assets/logo-avatar-galatar.png';
 import fondoCierre from '../assets/hero.png';
 import { talleres as todosLosTalleres, urlTaller } from '../lib/talleres';
@@ -115,6 +116,12 @@ const pasos = [
       <a class="boton" href="/talleres/certificados-pdf/">Ver el taller de certificados</a>
     </div>
   </section>
+
+  <section class="contenedor suscribirse">
+    <div class="tarjeta">
+      <Suscripcion />
+    </div>
+  </section>
 </Base>
 
 <style>
@@ -162,7 +169,8 @@ const pasos = [
 
   .mapa,
   .metodo,
-  .cierre {
+  .cierre,
+  .suscribirse {
     padding-block: 3.5rem;
   }
 

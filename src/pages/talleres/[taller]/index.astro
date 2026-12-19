@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../../../layouts/Base.astro';
 import Progreso from '../../../components/Progreso.astro';
 import Estrella from '../../../components/Estrella.astro';
+import Suscripcion from '../../../components/Suscripcion.astro';
 import { leccionesDe, talleresDisponibles, urlModulo, type TallerDisponible } from '../../../lib/talleres';
 
 export async function getStaticPaths() {
@@ -99,6 +100,10 @@ const listas = [
       <section class="tarjeta">
         <h2 class="lateral__titulo">Cómo está pensado</h2>
         <p class="lateral__texto">{ficha.enfoque}</p>
+      </section>
+
+      <section class="tarjeta">
+        <Suscripcion compacto />
       </section>
     </aside>
   </div>

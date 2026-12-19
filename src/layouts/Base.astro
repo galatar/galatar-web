@@ -101,6 +101,7 @@ const cargarAnalitica = import.meta.env.PROD && tokenAnalitica !== '';
         <p class="pie__lema">Plantillas · Scripts · Prompts</p>
         <p class="pie__nota">
           Galatar es un proyecto independiente. Esta web es un prototipo en construcción.
+          <a href="/privacidad/">Privacidad</a>
         </p>
       </div>
     </footer>
@@ -210,6 +211,11 @@ const cargarAnalitica = import.meta.env.PROD && tokenAnalitica !== '';
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 0.5rem 2rem;
+  }
+
+  .pie__nota a {
+    color: var(--texto-2);
+    margin-left: 0.5rem;
   }
 
   .pie__lema {
